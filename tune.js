@@ -235,6 +235,8 @@ const lines = $$('.hl').map(l => ({el: l, ch: splitDeep(l)}));
 const ticks = $$('.hello-ticks li');
 const track = $('.works-track'), cards = $$('.work'), worksIdx = $('.works-idx b');
 const pwords = $$('.pword'), psteps = $$('.pstep');
+let processScene = false, prail = [], pcount = null;
+const pwordBox = $('.process-word');
 const fill = $('[data-fill]');
 let fillWords = [];
 if (fill) {
@@ -281,7 +283,10 @@ function measure() {
   chatMode = chatQuery.matches;
   hello.classList.toggle('hello-chat', chatMode);
   if (chatMode) hello.style.removeProperty('--len'); else hello.style.setProperty('--len', '380vh');
-  process.style.setProperty('--len', '460vh');
+  processScene = motion && chatQuery.matches;
+  process.classList.toggle('process-scene', processScene);
+  process.style.setProperty('--len', processScene ? '420vh' : '460vh');
+  lastStep = -1;
   fit();
   track.style.removeProperty('transform');
   lastPx = -1;
@@ -293,6 +298,13 @@ let queued = false;
 function schedule() { if (!queued) { queued = true; requestAnimationFrame(update); } }
 const near = r => r.bottom > -100 && r.top < innerHeight + 100;
 let barY = scrollY;
+{ /* нить прогресса для телефонной сцены процесса */
+  const rail = document.createElement('div');
+  rail.className = 'process-rail wrap'; rail.setAttribute('aria-hidden', 'true');
+  rail.innerHTML = '<span class="mono"><b>01</b> / 05</span><p>' + '<i></i>'.repeat(5) + '</p>';
+  $('.process-pin').append(rail);
+  prail = $$('i', rail); pcount = $('b', rail);
+}
 let lastWord = -1, lastLine = -1, lastStep = -1, lastCard = -1, lastY = scrollY, vel = 0;
 
 function update() {
@@ -395,13 +407,15 @@ function update() {
 
   /* процесс: огромное слово меняется по шагам */
   r = process.getBoundingClientRect();
-  if (near(r) && root.classList.contains('motion-wide')) {
+  if (near(r) && (processScene || root.classList.contains('motion-wide'))) {
     const q = clamp(-r.top / (r.height - vh));
     const step = Math.min(4, Math.floor(q * 5));
+    if (processScene) prail.forEach((s, i) => s.style.setProperty('--p', clamp(q * 5 - i).toFixed(3)));
     if (step !== lastStep) {
       lastStep = step;
       pwords.forEach((w, i) => { w.classList.toggle('is-on', i === step); w.classList.toggle('is-past', i < step); });
       psteps.forEach((s, i) => { s.classList.toggle('is-on', i === step); s.classList.toggle('is-done', i < step); });
+      if (pcount) { pcount.textContent = String(step + 1).padStart(2, '0'); pwordBox.dataset.n = step + 1; }
     }
   }
 
