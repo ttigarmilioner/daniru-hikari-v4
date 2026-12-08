@@ -209,7 +209,8 @@ menu.addEventListener('close', () => { menu.classList.remove('is-on'); menuBtn.s
 
 /* ── элементы сцен ────────────────────────────────── */
 const bar = $('#bar');
-const hero = $('.hero'), path = $('.path'), hello = $('.hello'), works = $('.works'), process = $('.process'), formats = $('.formats');
+const pathSun = $('.path-sun'), helloPin = $('.hello .pin');
+const hero = $('.hero'), heroGuide = $('.hero-guide'), heroArt = $('.hero-art'), heroMark = $('.mark') || hero, path = $('.path'), hello = $('.hello'), works = $('.works'), process = $('.process'), formats = $('.formats');
 const contact = $('.contact'), foot = $('.foot'), footMark = $('.foot-mark'), contactFrame = $('.contact-frame'), contactGuide = $('.contact-guide');
 const lightSections = [works, process, formats];
 const words = $$('.pw').map(w => ({el: w, ch: $$('.ch', w)}));
@@ -303,10 +304,10 @@ function update() {
 
   /* первый экран: вордмарк, персонаж и гора едут с разной скоростью */
   if (y < vh * 1.2) {
-    hero.style.setProperty('--gy', (y * .12).toFixed(1) + 'px');
-    hero.style.setProperty('--gs', (1 + y / vh * .05).toFixed(4));
-    hero.style.setProperty('--ay', (y * .45).toFixed(1) + 'px');
-    hero.style.setProperty('--sink', clamp(y / (vh * .8)).toFixed(4));
+    heroGuide.style.setProperty('--gy', (y * .12).toFixed(1) + 'px');
+    heroGuide.style.setProperty('--gs', (1 + y / vh * .05).toFixed(4));
+    heroArt.style.setProperty('--ay', (y * .45).toFixed(1) + 'px');
+    heroMark.style.setProperty('--sink', clamp(y / (vh * .8)).toFixed(4));
   }
 
   /* «Замысел → Чертёж → Сайт» */
@@ -328,9 +329,9 @@ function update() {
     const sweep = clamp((pp - .08) / .82);
     bristles.forEach((b, k) => { b.style.strokeDashoffset = (1 - clamp((sweep - lags[k]) / (1 - lags[k]))).toFixed(4); });
     drops.forEach(d => d.el.classList.toggle('on', sweep > d.t + .02));
-    path.style.setProperty('--sy', ((1 - pp) * vh * .42).toFixed(1) + 'px');
-    path.style.setProperty('--ss', (.5 + pp * .5).toFixed(3));
-    path.style.setProperty('--so', (.25 + pp * .75).toFixed(3));
+    pathSun.style.setProperty('--sy', ((1 - pp) * vh * .42).toFixed(1) + 'px');
+    pathSun.style.setProperty('--ss', (.5 + pp * .5).toFixed(3));
+    pathSun.style.setProperty('--so', (.25 + pp * .75).toFixed(3));
   }
 
   /* знакомство: пиксели → картинка, реплики печатаются прокруткой */
@@ -348,8 +349,8 @@ function update() {
     ticks.forEach((tk, k) => tk.style.setProperty('--t', k < li ? 1 : k > li ? 0 : clamp(local / .62).toFixed(3)));
     const wr = works.getBoundingClientRect();
     const k = clamp((vh - wr.top) / vh);
-    hello.style.setProperty('--hs', (1 - k * .06).toFixed(4));
-    hello.style.setProperty('--ho', (1 - k * .55).toFixed(3));
+    helloPin.style.setProperty('--hs', (1 - k * .06).toFixed(4));
+    helloPin.style.setProperty('--ho', (1 - k * .55).toFixed(3));
   }
 
   /* работы: лента едет вбок, карточки раскрываются */
@@ -596,3 +597,48 @@ if (form) {
     setTimeout(() => name.focus({preventScroll: true}), motion ? 1400 : 0);
   });
 }
+
+/* ── FAQ: открыт только один вопрос (запасной вариант для браузеров без details[name]) ── */
+document.querySelectorAll('details[name="faq"]').forEach(d => d.addEventListener('toggle', () => {
+  if (d.open) document.querySelectorAll('details[name="faq"][open]').forEach(o => { if (o !== d) o.open = false; });
+}));
+
+/* ── телефоны: колода форматов с закладками, прогресс ленты работ ── */
+(() => {
+  const deck = $('.fstack'), chips = $$('.fnav button'), fc = $$('.fcard');
+  if (deck && chips.length) {
+    let cur = -1, q = false;
+    const sync = () => {
+      q = false;
+      if (getComputedStyle(deck).display !== 'flex') return;
+      const step = fc[1] ? fc[1].offsetLeft - fc[0].offsetLeft : 1;
+      const i = Math.max(0, Math.min(fc.length - 1, Math.round(deck.scrollLeft / step)));
+      deck.classList.add('is-live');
+      if (i === cur) return;
+      cur = i;
+      fc.forEach((c, k) => c.classList.toggle('is-on', k === i));
+      chips.forEach((b, k) => b.classList.toggle('is-on', k === i));
+      const b = chips[i], nav = b.parentElement;
+      nav.scrollTo({left: b.offsetLeft - (nav.clientWidth - b.offsetWidth) / 2, behavior: motion ? 'smooth' : 'auto'});
+    };
+    deck.addEventListener('scroll', () => { if (!q) { q = true; requestAnimationFrame(sync); } }, {passive: true});
+    chips.forEach((b, k) => b.addEventListener('click', () => deck.scrollTo({left: fc[k].offsetLeft - fc[0].offsetLeft, behavior: motion ? 'smooth' : 'auto'})));
+    addEventListener('resize', () => { cur = -1; sync(); });
+    sync();
+  }
+  const rail = $('.works-rail'), wbar = $('.works-line i'), widx = $('.works-idx b'), wc = $$('.work');
+  if (rail && wbar) {
+    let q = false;
+    rail.addEventListener('scroll', () => {
+      if (q || root.classList.contains('motion-wide')) return;
+      q = true;
+      requestAnimationFrame(() => {
+        q = false;
+        const max = rail.scrollWidth - rail.clientWidth;
+        const p = max > 0 ? rail.scrollLeft / max : 0;
+        wbar.style.transform = 'scaleX(' + p.toFixed(3) + ')';
+        widx.textContent = String(Math.min(wc.length, Math.round(p * (wc.length - 1)) + 1)).padStart(2, '0');
+      });
+    }, {passive: true});
+  }
+})();

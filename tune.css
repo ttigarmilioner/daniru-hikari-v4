@@ -583,6 +583,53 @@ html:not(.motion) .grain{animation:none}
   .foot-mark>span{font-size:15.4vw}
 }
 
+/* ── телефоны и планшеты: свои сцены вместо колонки ── */
+.fnav{display:none}
+/* сенсорные экраны: без размытия фона и плёночного зерна — их пересчёт на каждом кадре и давал лаги */
+@media (max-width:1023px),(hover:none){
+  .pill,.bar-menu,.hero-card,.hello-dialog,.is-scrolled .bar{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  .is-scrolled .bar{background:rgb(14 14 15 / .95)}
+  .is-scrolled .bar.on-light{background:rgb(232 226 214 / .97)}
+  .bar-menu{background:rgb(30 30 31)}
+  .bar.on-light .bar-menu{background:rgb(241 236 227)}
+  .hello-dialog{background:rgb(17 17 18 / .97)}
+  .grain{display:none}
+  /* буквы гаснут и сдвигаются без размытия: blur на десятках крупных букв каждый кадр — самое тяжёлое место */
+  .ch{filter:none!important}
+  .hero-guide,.hero-art,.path-sun,.contact-guide,.page-guide{will-change:transform}
+  .path-sun{mix-blend-mode:normal}
+  .brush{filter:none}
+  .hello .pin{will-change:transform,opacity}
+  .settled .mark-word .ch{--s:0}
+  .settled .mark{opacity:calc(1 - var(--sink,0) * 1.15);transform:translate3d(0,calc(var(--sink,0) * 48px),0);will-change:opacity,transform}
+}
+@media (max-width:1023px){
+  /* процесс: шаги ложатся колодой карточек, каждая следующая наезжает на предыдущую */
+  .process-steps{grid-template-columns:1fr;gap:12px;padding-bottom:12px}
+  .pstep{position:sticky;top:calc(88px + var(--n,0) * 14px);grid-template-columns:64px minmax(0,1fr);column-gap:18px;align-items:start;min-height:168px;padding:22px 20px 24px;border:1px solid var(--paper-line);border-radius:var(--radius-l);background:var(--paper-2);box-shadow:0 -14px 28px -22px rgb(20 20 20 / .35)}
+  .pstep:nth-child(2){--n:1}.pstep:nth-child(3){--n:2}.pstep:nth-child(4){--n:3}.pstep:nth-child(5){--n:4}
+  .pstep::before{display:none}
+  .pstep>.mono:first-child{grid-row:1/span 3;font:italic 500 3.4rem/.8 var(--serif);letter-spacing:-.03em;color:var(--accent-ink)}
+  .pstep h3{font-size:1.35rem}
+  .pstep p,.pstep .pstep-out{grid-column:2}
+  /* работы: полоса прогресса под лентой */
+  .works-bar{display:flex}
+}
+@media (max-width:767px){
+  /* форматы: колода, которую листают пальцем, и закладки сверху */
+  .fnav{display:flex;gap:8px;margin:0 calc(-1 * var(--gutter)) 16px;padding:0 var(--gutter);overflow-x:auto;scrollbar-width:none}
+  .fnav::-webkit-scrollbar{display:none}
+  .fnav button{flex:none;min-height:40px;padding:0 16px;border-radius:var(--radius);border:1px solid var(--paper-line);background:transparent;color:var(--paper-muted);font:500 14px/1 var(--ui);transition:background-color .3s,color .3s,border-color .3s}
+  .fnav button.is-on{background:var(--paper-ink);border-color:var(--paper-ink);color:var(--paper)}
+  .fstack{display:flex;gap:12px;margin:0 calc(-1 * var(--gutter));padding:0 var(--gutter) 6px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--gutter);scrollbar-width:none;overscroll-behavior-x:contain}
+  .fstack::-webkit-scrollbar{display:none}
+  .fcard{flex:0 0 86%;scroll-snap-align:start;grid-template-rows:auto 1fr;transition:opacity .4s var(--ease),scale .5s var(--ease)}
+  .fstack.is-live .fcard:not(.is-on){opacity:.55;scale:.96}
+  .fcard-pic{aspect-ratio:4/3}
+  .fcard-body{padding:20px}
+  .fcard-n{font-size:3.4rem}
+}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
   .hero-card-pics img:first-child,.hero-card-names b:first-child{opacity:1}

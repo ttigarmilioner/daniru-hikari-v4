@@ -200,3 +200,8 @@ chips.forEach(chip => chip.addEventListener('click', () => {
     if (show && motion) { row.classList.remove('is-shown'); void row.offsetWidth; row.classList.add('is-shown'); }
   });
 }));
+
+/* ── FAQ: открыт только один вопрос (запасной вариант для браузеров без details[name]) ── */
+document.querySelectorAll('details[name="faq"]').forEach(d => d.addEventListener('toggle', () => {
+  if (d.open) document.querySelectorAll('details[name="faq"][open]').forEach(o => { if (o !== d) o.open = false; });
+}));
