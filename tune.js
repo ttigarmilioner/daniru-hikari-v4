@@ -442,7 +442,14 @@ function update() {
 }
 addEventListener('scroll', schedule, {passive: true});
 let resizeTimer;
-addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(measure, 120); });
+/* в браузерах Telegram, Safari и Chrome на телефоне панель прячется при прокрутке и шлёт resize:
+   сцены пересчитываем только когда меняется ширина, иначе страница дёргается */
+let lastW = innerWidth;
+addEventListener('resize', () => {
+  if (innerWidth === lastW && matchMedia('(pointer: coarse)').matches) { schedule(); return; }
+  lastW = innerWidth;
+  clearTimeout(resizeTimer); resizeTimer = setTimeout(measure, 120);
+});
 wideQuery.addEventListener('change', measure);
 chatQuery.addEventListener('change', measure);
 document.fonts.ready.then(measure);
@@ -516,7 +523,7 @@ document.querySelectorAll('details[name="faq"]').forEach(d => d.addEventListener
     b.type = 'button'; b.className = 'fsum';
     b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', more.id);
     const img = document.createElement('img');
-    img.src = $('img', pic).getAttribute('src'); img.alt = ''; img.width = img.height = 56; img.loading = 'lazy';
+    img.loading = 'lazy'; img.decoding = 'async'; img.alt = ''; img.width = img.height = 56; img.src = $('img', pic).getAttribute('src');
     const nm = document.createElement('span'); nm.className = 'fsum-name';
     nm.append($('.fcard-top span', c).textContent);
     const sm = document.createElement('small'); sm.className = 'mono'; sm.textContent = $('.mono', price).textContent; nm.append(sm);

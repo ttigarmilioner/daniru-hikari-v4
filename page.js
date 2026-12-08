@@ -146,7 +146,12 @@ function update() {
 }
 addEventListener('scroll', schedule, {passive: true});
 let resizeTimer;
-addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { fit(); schedule(); }, 120); });
+let lastW = innerWidth;
+addEventListener('resize', () => {
+  if (innerWidth === lastW && matchMedia('(pointer: coarse)').matches) { schedule(); return; }
+  lastW = innerWidth;
+  clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { fit(); schedule(); }, 120);
+});
 document.fonts.ready.then(() => { fit(); schedule(); });
 fit(); schedule();
 
