@@ -102,9 +102,10 @@ em{font-family:var(--serif);font-style:italic;font-weight:500;letter-spacing:-.0
 .bar.is-hidden{transform:translateY(-110%)}
 .bar.on-light .bar-name .lit{color:var(--accent-ink)}
 .bar>*{pointer-events:auto}
-.bar-logo{flex:none;width:60px;height:60px;border-radius:var(--radius);overflow:hidden;background:var(--ink-2);border:1px solid var(--line);transition:transform .35s var(--ease)}
-.bar-logo:hover{transform:rotate(-6deg) scale(1.04)}
-.bar-logo img{width:100%;height:100%;object-fit:cover}
+.bar-logo{flex:none;display:block;height:72px;transition:transform .35s var(--ease)}
+.bar-logo:hover{transform:scale(1.04)}
+.bar-logo img{display:block;height:100%;width:auto;filter:drop-shadow(0 2px 8px rgb(0 0 0 / .5));transition:filter .3s}
+.bar.on-light .bar-logo img{filter:invert(1) hue-rotate(180deg)}
 .bar-name{font:600 18px/1 var(--ui);letter-spacing:-.02em;opacity:0;transform:translateY(8px);transition:opacity .4s,transform .5s var(--ease);white-space:nowrap}
 .bar-name sup{font-size:.55em;margin-left:1px}
 .is-scrolled .bar-name{opacity:1;transform:none}
@@ -486,10 +487,10 @@ img.input-tag{width:20px;height:20px}
 /* ── подвал ──────────────────────────────────────── */
 .foot{position:relative;padding-top:clamp(56px,7vw,100px);border-top:1px solid var(--line);overflow:clip}
 .foot-top{display:flex;justify-content:space-between;align-items:flex-start;gap:32px;flex-wrap:wrap}
-.foot-brand{display:flex;align-items:center;gap:clamp(16px,2vw,28px)}
-.foot-logo{flex:none;width:clamp(72px,7vw,96px);aspect-ratio:1;border-radius:18px;overflow:hidden;background:var(--ink-2);border:1px solid var(--line);transition:transform .35s var(--ease)}
-.foot-logo:hover{transform:rotate(-6deg) scale(1.04)}
-.foot-logo img{width:100%;height:100%;object-fit:cover}
+.foot-brand{display:flex;align-items:center;flex-wrap:wrap;gap:clamp(20px,3vw,48px)}
+.foot-logo{flex:none;display:block;width:clamp(180px,17vw,260px);transition:transform .35s var(--ease)}
+.foot-logo:hover{transform:scale(1.03)}
+.foot-logo img{display:block;width:100%;height:auto}
 .foot-say{font:500 clamp(1.4rem,1rem + 1.2vw,2.2rem)/1.15 var(--ui);letter-spacing:-.03em;max-width:20ch}
 .foot-links{display:grid;gap:4px;min-width:min(100%,340px)}
 .foot-links a{display:grid;grid-template-columns:24px 1fr auto;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);font-weight:600;transition:color .25s,padding .35s var(--ease)}
@@ -525,6 +526,7 @@ html:not(.motion) .grain{animation:none}
 @media (max-width:1023px){
   .bar-nav{display:none}
   .bar-menu{display:block}
+  .bar-logo{height:58px}
   .bar{height:72px;transition:color .3s,background-color .3s,transform .5s var(--ease)}
   .is-scrolled .bar{background:rgb(14 14 15 / .74);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
   .is-scrolled .bar.on-light{background:rgb(232 226 214 / .8)}
