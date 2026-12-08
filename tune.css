@@ -312,7 +312,7 @@ html:not(.motion) .hello .pin{padding-bottom:var(--section-y)}
 
 /* ── 4. работы ───────────────────────────────────── */
 .works-pin{display:flex;flex-direction:column;padding:clamp(108px,13svh,140px) 0 26px}
-.works-head{display:grid;grid-template-columns:auto auto 1fr;align-items:end;gap:12px 20px}
+.works-head{display:grid;grid-template-columns:auto auto 1fr;align-items:last baseline;gap:12px 20px}
 .works-count{align-self:start;color:var(--paper-muted);padding-top:1em}
 .works-lead{justify-self:end;max-width:34ch;color:var(--paper-muted);font-size:16px;line-height:1.5}
 .works-rail{margin-top:clamp(28px,4svh,52px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:6px}
@@ -377,7 +377,7 @@ html:not(.motion) .hello .pin{padding-bottom:var(--section-y)}
 .formats{padding:var(--section-y) 0 calc(var(--section-y) + var(--sheet))}
 .link-more{display:inline-block;margin-top:10px;color:var(--paper-ink,inherit);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.25em;text-decoration-color:var(--accent);transition:text-decoration-thickness .2s,color .2s}
 .link-more:hover{text-decoration-thickness:2px;color:var(--accent-ink)}
-.formats-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:clamp(36px,5vw,72px)}
+.formats-head{display:flex;justify-content:space-between;align-items:last baseline;gap:32px;margin-bottom:clamp(36px,5vw,72px)}
 .formats-lead{max-width:36ch;color:var(--paper-muted);font-size:16px;line-height:1.5}
 /* карточки форматов: на широком экране ложатся стопкой, нижние уходят в тень */
 .fstack{display:grid;gap:16px}
@@ -387,9 +387,9 @@ html:not(.motion) .hello .pin{padding-bottom:var(--section-y)}
 .fcard-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:scale .7s var(--ease)}
 .fcard:hover .fcard-pic img{scale:1.03}
 .fcard-body{display:flex;flex-direction:column;gap:14px;padding:clamp(20px,2.4vw,40px)}
-.fcard-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;color:var(--paper-muted)}
+.fcard-top{display:none;justify-content:space-between;align-items:flex-start;gap:16px;color:var(--paper-muted)}
 .fcard-n{font:300 clamp(3rem,1.6rem + 3.4vw,6rem)/.75 var(--ui);letter-spacing:-.06em;text-transform:none;color:#8f8676}
-.fcard h3{font:500 clamp(1.6rem,1rem + 1.6vw,2.6rem)/1.04 var(--ui);letter-spacing:-.04em;max-width:16ch}
+.fcard h3{font:500 clamp(1.6rem,1rem + 1.6vw,2.6rem)/1.04 var(--ui);letter-spacing:-.04em;text-wrap:balance}
 .fcard h3 em{color:var(--accent-ink)}
 .fcard-text{font-size:16px;line-height:1.55;color:var(--paper-muted);max-width:48ch}
 .fcard ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 20px;font-size:15px}
@@ -411,9 +411,13 @@ html:not(.motion) .hello .pin{padding-bottom:var(--section-y)}
 .voices-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:clamp(40px,6vw,88px)}
 .rating{display:grid;grid-template-columns:auto auto;align-items:center;gap:4px 14px;padding:14px 18px;border:1px solid var(--line);border-radius:var(--radius-l);transition:border-color .3s,transform .35s var(--ease)}
 .rating:hover{border-color:var(--fg);transform:translateY(-2px)}
-.rating b{grid-row:span 2;font:500 3rem/1 var(--ui);letter-spacing:-.04em}
-.rating .mono{color:var(--fg-2)}
-.rating svg{width:18px;height:18px;color:var(--fg-2)}
+.rating{border-color:rgb(200 50 31 / .45);background:radial-gradient(120% 140% at 0% 0%,rgb(200 50 31 / .16),transparent 60%)}
+.rating:hover{border-color:var(--accent)}
+.rating b{grid-row:span 2;font:500 3.4rem/.9 var(--ui);letter-spacing:-.04em;color:var(--accent-text)}
+.rating .stars{display:flex;gap:3px;color:var(--accent)}
+.rating .stars svg{width:18px;height:18px}
+.rating .mono{display:inline-flex;align-items:center;gap:6px;color:var(--fg-2)}
+.rating .mono svg{width:14px;height:14px}
 .voice-lead blockquote p{font:500 clamp(1.5rem,.9rem + 2.1vw,3.1rem)/1.2 var(--ui);letter-spacing:-.03em;max-width:28ch}
 .voice-lead blockquote p .w{color:color-mix(in srgb,var(--fg) calc(var(--f,1) * 100%),#3b3936)}
 .voice-lead figcaption,.voice figcaption{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:24px;color:var(--muted)}
@@ -660,7 +664,7 @@ html:not(.motion) .grain{animation:none}
   .fmore-in{display:block;min-height:0;overflow:hidden}
   .fcard-pic{aspect-ratio:16/9;margin:0 12px;border-radius:12px}
   .fcard-body{padding:18px 16px 18px}
-  .fcard-top,.fcard-foot .price{display:none}
+  .fcard-foot .price{display:none}
   .fcard-foot{margin-top:0}
   /* отзывы: главный отзыв и кнопка на все остальные */
   .voice-pair{display:none}
@@ -699,7 +703,7 @@ html:not(.motion) .grain{animation:none}
 
 /* ── попап заявки ─────────────────────────────────── */
 html.modal-open{overflow:hidden}
-.brief-modal{width:min(640px,100% - 32px);max-width:none;max-height:min(92svh,920px);margin:auto;padding:0;border:1px solid var(--line);border-radius:var(--radius-l);background:var(--ink);color:var(--fg);overflow:auto;overscroll-behavior:contain;box-shadow:0 40px 120px -30px rgb(0 0 0 / .8)}
+.brief-modal{width:min(780px,100% - 32px);max-width:none;max-height:min(92svh,920px);margin:auto;padding:0;border:1px solid var(--line);border-radius:var(--radius-l);background:var(--ink);color:var(--fg);overflow:auto;overscroll-behavior:contain;box-shadow:0 40px 120px -30px rgb(0 0 0 / .8)}
 .brief-modal::backdrop{background:rgb(8 8 9 / .74)}
 .brief-modal[open]{animation:modal-in .5s var(--ease)}
 .brief-modal[open]::backdrop{animation:fade-in .4s var(--ease)}
@@ -714,6 +718,58 @@ html.modal-open{overflow:hidden}
 @media (max-width:767px){
   .brief-modal{width:100%;max-height:94svh;margin:auto 0 0;border-radius:20px 20px 0 0;border-bottom:0}
   @keyframes modal-in{from{transform:translateY(100%)}}
+}
+
+/* попап целиком влезает в экран: всё плотнее, чем в секции */
+.brief-modal-in{padding:clamp(20px,3vw,36px)}
+.brief-modal .h-mid{font-size:clamp(1.8rem,1.1rem + 2vw,2.6rem)}
+.brief-modal .contact-lead{margin:8px 0 18px;font-size:15px}
+.brief-modal #brief{gap:12px}
+.brief-modal .field{gap:6px}
+.brief-modal .field legend{margin-bottom:6px}
+.brief-modal .input{min-height:46px;padding:11px 14px}
+.brief-modal .input-wrap .input{padding-left:52px}
+.brief-modal textarea.input{min-height:64px;height:64px}
+.brief-modal .kinds span{min-height:38px;padding:0 14px;font-size:14px}
+.brief-modal .btn--block{min-height:50px}
+@media (max-width:767px){
+  .brief-modal-in{padding:18px 16px 16px}
+  .brief-modal .h-mid{font-size:1.75rem;padding-right:52px}
+  .brief-modal .contact-lead{display:none}
+  .brief-modal .h-mid{margin-bottom:14px}
+  .brief-modal .field-pair{grid-template-columns:1fr 1fr;gap:6px 8px}
+  .brief-modal .input-tag.mono{display:none}
+  .brief-modal .input-wrap .input{padding-left:14px}
+  .brief-modal .input-wrap:has(.input-tag:not(.mono)) .input{padding-left:44px}
+  .brief-modal .input-tag{left:14px}
+  .brief-modal .kinds{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px;padding:0 16px 2px;scrollbar-width:none}
+  .brief-modal .kinds::-webkit-scrollbar{display:none}
+  .brief-modal .kinds label{flex:none}
+  .brief-modal textarea.input{min-height:56px;height:56px}
+}
+
+/* ── меню на компьютере: крупные пункты слева, картинка раздела справа ── */
+.menu-peek{display:none}
+@media (min-width:1024px) and (hover:hover){
+  .menu{padding:120px var(--gutter) 40px}
+  .menu nav{width:min(58vw,900px)}
+  .menu nav a{font-size:clamp(3rem,1rem + 4.2vw,5.6rem);padding:8px 0 6px}
+  .menu-peek{display:block;position:absolute;z-index:0;right:calc(var(--gutter) + 2vw);top:50%;width:min(30vw,460px);aspect-ratio:4/5;border-radius:24px;overflow:hidden;background:#1b1b1c;translate:0 -46%;box-shadow:0 50px 90px -40px rgb(0 0 0 / .9);opacity:0;scale:.94;transition:opacity .7s var(--ease) .3s,scale .9s var(--ease) .3s}
+  .menu.is-on .menu-peek{opacity:1;scale:1}
+  .menu-peek img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(100% 0 0 0);scale:1.12;transition:clip-path .7s var(--ease),scale 1.2s var(--ease)}
+  .menu-peek img.on{clip-path:inset(0);scale:1}
+}
+
+/* ── шапка, вариант B (?bar=b): на компьютере логотип, «Обсудить проект» и кнопка «Меню» ── */
+@media (min-width:1024px){
+  .bar-b .bar-nav .pill:not(.pill--accent){display:none}
+  .bar-b .bar-menu{display:block;width:118px;margin-left:8px;color:var(--fg)}
+  .bar-b .bar-menu::before{content:"Меню";position:absolute;left:18px;top:50%;translate:0 -50%;font:600 15px/1 var(--ui);letter-spacing:-.01em}
+  .bar-b .bar-menu span{left:auto;right:16px;width:24px}
+  .bar-b .bar-menu span:last-child{width:15px}
+  .bar-b .bar-menu:hover span:last-child{width:24px}
+  .bar-b .bar-menu span{transition:width .35s var(--ease),transform .3s var(--ease)}
+  .bar-b .bar.on-light .bar-menu{color:var(--paper-ink)}
 }
 
 @media (prefers-reduced-motion:reduce){

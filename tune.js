@@ -567,3 +567,34 @@ document.querySelectorAll('details[name="faq"]').forEach(d => d.addEventListener
   };
   new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { play(); if (started) o.disconnect(); } }), {rootMargin: '0px 0px -30% 0px'}).observe($('.hello .pin'));
 })();
+
+/* ── меню на компьютере: справа картинка раздела, меняется при наведении на пункт ── */
+{
+  const m = document.getElementById('menu');
+  if (m && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    const up = (document.querySelector('link[rel="stylesheet"][href*="tune.css"]')?.getAttribute('href') || '').startsWith('../') ? '../' : '';
+    const pics = [[/works\.html/, 'cases/caraush-paired-800.webp'], [/#process/, 'conversation-625.webp'], [/prices\.html/, 'author-store-625.webp'],
+      [/#reviews/, 'author-profile-625.webp'], [/#faq/, 'evening-engraving-800.webp'], [/#contact/, 'cranes-960.webp'], [/index\.html$/, 'fuji-900.webp']];
+    const box = document.createElement('div');
+    box.className = 'menu-peek'; box.setAttribute('aria-hidden', 'true');
+    m.append(box);
+    let shown = '';
+    const show = src => {
+      if (!src || src === shown) return;
+      shown = src;
+      const img = new Image(); img.src = src; img.alt = ''; img.decoding = 'async';
+      box.append(img);
+      requestAnimationFrame(() => requestAnimationFrame(() => img.classList.add('on')));
+      const old = box.querySelectorAll('img');
+      if (old.length > 2) old[0].remove();
+    };
+    m.querySelectorAll('nav a').forEach((a, i) => {
+      const hit = pics.find(([re]) => re.test(a.getAttribute('href')));
+      if (!hit) return;
+      a.dataset.pic = up + 'assets/' + hit[1];
+      a.addEventListener('pointerenter', () => show(a.dataset.pic));
+      a.addEventListener('focus', () => show(a.dataset.pic));
+      if (i === 0) show(a.dataset.pic);
+    });
+  }
+}

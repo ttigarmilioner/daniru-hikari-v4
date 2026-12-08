@@ -8,9 +8,9 @@
 <meta name="theme-color" content="#0f0f10">
 <link rel="icon" href="assets/dh-icon-84.webp" type="image/webp">
 <link rel="preload" href="fonts/jost-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="tune.css?v=20261209a">
-<link rel="stylesheet" href="pages.css?v=20261209a">
-<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="tune.css?v=20261209f">
+<link rel="stylesheet" href="pages.css?v=20261209f">
+<script>document.documentElement.classList.add('js');try{var q=location.search;if(/[?&]bar=b/.test(q))sessionStorage.setItem('bar','b');if(/[?&]bar=a/.test(q))sessionStorage.removeItem('bar');if(sessionStorage.getItem('bar')==='b')document.documentElement.classList.add('bar-b')}catch(e){}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">К содержанию</a>
@@ -35,9 +35,8 @@
     <a href="index.html#contact" style="--i:4"><small class="mono">05</small><span>Обсудить проект</span></a>
   </nav>
   <div class="menu-foot">
-    <a href="https://t.me/bestysad" target="_blank" rel="noopener">Telegram</a>
+    <a href="https://t.me/bestysad?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D1%80%D0%B0%D0%B7%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%BA%D1%83%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0." target="_blank" rel="noopener">Telegram</a>
     <a href="https://profi.ru/profile/NisimuraDN/" target="_blank" rel="noopener">Профи.ру</a>
-    <a href="https://www.avito.ru/8216974468" target="_blank" rel="noopener">Авито</a>
   </div>
   <button class="menu-close" type="button" aria-label="Закрыть меню"><span></span><span></span></button>
   <span class="menu-kanji" aria-hidden="true">光</span>
@@ -48,6 +47,12 @@
 <section class="page-hero has-guide" id="top" aria-labelledby="page-title">
   <img class="page-guide page-guide--prices" src="assets/guide-prices.webp" width="469" height="1100" alt="" aria-hidden="true" fetchpriority="high">
   <div class="page-art" data-speed=".25" aria-hidden="true"><img src="assets/scarlet-sun-800.webp" width="800" height="800" alt=""></div>
+  <form class="pscroll" aria-label="Цена и срок по формату">
+    <p class="pscroll-k mono">Ваш сайт</p>
+    <div class="pscroll-chips"><label><input type="radio" name="pk" value="0" checked data-price="от 20 000 ₽" data-term="от 5 дней" data-kind="Лендинг" data-cta="Обсудить лендинг"><span>Лендинг</span></label><label><input type="radio" name="pk" value="1" data-price="от 20 000 ₽" data-term="от 10 дней" data-kind="Сайт компании" data-cta="Обсудить сайт компании"><span>Сайт компании</span></label><label><input type="radio" name="pk" value="2" data-price="от 40 000 ₽" data-term="от 3 недель" data-kind="Магазин" data-cta="Обсудить магазин"><span>Магазин</span></label><label><input type="radio" name="pk" value="3" data-price="от 20 000 ₽" data-term="от 10 дней" data-kind="Сайт-визитка" data-cta="Обсудить визитку"><span>Визитка</span></label><label><input type="radio" name="pk" value="4" data-price="от 7 000 ₽" data-term="от 1 дня" data-kind="Доработка" data-cta="Обсудить доработку"><span>Доработка</span></label></div>
+    <output class="pscroll-out" aria-live="polite"><b>от 20 000 ₽</b><span class="mono">от 5 дней</span></output>
+    <a class="btn btn--accent btn--block" href="index.html?kind=%D0%9B%D0%B5%D0%BD%D0%B4%D0%B8%D0%BD%D0%B3#contact" data-contact data-kind="Лендинг"><span>Обсудить лендинг</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  </form>
   <div class="wrap">
     <p class="crumbs mono"><a href="index.html">Главная</a><span aria-hidden="true">/</span><span>Цены и сроки</span></p>
     <h1 class="h-big page-title page-title--long" id="page-title" data-split-letters>Сколько стоит и&nbsp;<em>когда будет готово.</em></h1>
@@ -166,7 +171,7 @@
     <div class="faq-aside">
       <h2 class="h-mid" id="faq-title">Спрашивают <em>до&nbsp;старта</em></h2>
       <p>Не&nbsp;нашли ответ? Напишите в&nbsp;Telegram, отвечу лично.</p>
-      <a class="btn btn--ghost" href="https://t.me/bestysad" target="_blank" rel="noopener"><img src="assets/brands/telegram.svg" width="20" height="20" alt="">Написать в Telegram</a>
+      <a class="btn btn--ghost" href="https://t.me/bestysad?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D1%80%D0%B0%D0%B7%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%BA%D1%83%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0." target="_blank" rel="noopener"><img src="assets/brands/telegram.svg" width="20" height="20" alt="">Написать в Telegram</a>
     </div>
     <div class="faq-list">
       <details name="faq" open><summary><span class="mono">01</span>Сколько стоит сайт и&nbsp;от&nbsp;чего зависит цена?<i aria-hidden="true"></i></summary><div class="faq-a"><p>Лендинг и&nbsp;сайт под ключ стоят от&nbsp;20&nbsp;000&nbsp;₽, интернет-магазин от&nbsp;40&nbsp;000&nbsp;₽, доработка от&nbsp;7&nbsp;000&nbsp;₽. Итог зависит от&nbsp;количества страниц, функций и&nbsp;готовности текстов и&nbsp;фотографий. Точную цену называю до&nbsp;начала работы.</p></div></details>
@@ -186,7 +191,7 @@
     <p>Не&nbsp;знаете, какой формат нужен? Опишите задачу своими словами.</p>
     <div class="cta-actions">
       <a class="btn btn--accent" href="index.html?kind=%D0%9F%D0%BE%D0%BA%D0%B0+%D0%BD%D0%B5+%D0%B7%D0%BD%D0%B0%D1%8E#contact">Оставить заявку<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      <a class="btn btn--ghost" href="https://t.me/bestysad" target="_blank" rel="noopener"><img src="assets/brands/telegram.svg" width="20" height="20" alt="">Написать в Telegram</a>
+      <a class="btn btn--ghost" href="https://t.me/bestysad?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D1%80%D0%B0%D0%B7%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%BA%D1%83%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0." target="_blank" rel="noopener"><img src="assets/brands/telegram.svg" width="20" height="20" alt="">Написать в Telegram</a>
     </div>
   </div>
 </section>
@@ -197,13 +202,12 @@
     <div class="foot-brand"><a class="foot-logo" href="index.html" aria-label="Daniru Hikari, в начало"><img src="assets/dh-logo.webp" width="410" height="366" alt="" loading="lazy"></a>
     <p class="foot-say">Сайты под ключ: от&nbsp;разговора до&nbsp;вашего домена.</p></div>
     <ul class="foot-links">
-      <li><a href="https://t.me/bestysad" target="_blank" rel="noopener"><img src="assets/brands/telegram.svg" width="24" height="24" alt="" loading="lazy">Telegram<span class="mono">@bestysad</span></a></li>
+      <li><a href="https://t.me/bestysad?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D1%80%D0%B0%D0%B7%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%BA%D1%83%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0." target="_blank" rel="noopener"><img src="assets/brands/telegram.svg" width="24" height="24" alt="" loading="lazy">Telegram<span class="mono">@bestysad</span></a></li>
       <li><a href="https://profi.ru/profile/NisimuraDN/" target="_blank" rel="noopener"><img src="assets/brands/profi.png" width="24" height="24" alt="" loading="lazy">Профи.ру<span class="mono">5,0 · 21 отзыв</span></a></li>
-      <li><a href="https://www.avito.ru/8216974468" target="_blank" rel="noopener"><img src="assets/brands/avito.png" width="24" height="24" alt="" loading="lazy">Авито<span class="mono">профиль</span></a></li>
     </ul>
   </div>
   <div class="foot-mark" aria-hidden="true"><span data-fit data-rise>Daniru <span class="lit">Hikari</span></span></div>
-  <div class="wrap foot-bottom mono"><span>© 2026 Daniru Hikari</span><span>Шрифты Jost и Cormorant Garamond · OFL</span><a href="#top">Наверх ↑</a></div>
+  <div class="wrap foot-bottom mono"><span>© 2026 Daniru Hikari</span><a href="#top">Наверх ↑</a></div>
 </footer>
 
 <dialog class="brief-modal" id="brief-modal" aria-labelledby="brief-modal-title">
@@ -254,7 +258,7 @@
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-out" viewBox="0 0 24 24"><path d="M8 16 16 8M9 8h7v7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
-<script src="page.js?v=20261209a" defer></script>
-<script src="brief.js?v=20261209a" defer></script>
+<script src="page.js?v=20261209f" defer></script>
+<script src="brief.js?v=20261209f" defer></script>
 </body>
 </html>

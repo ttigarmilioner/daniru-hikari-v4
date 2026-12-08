@@ -205,3 +205,69 @@ chips.forEach(chip => chip.addEventListener('click', () => {
 document.querySelectorAll('details[name="faq"]').forEach(d => d.addEventListener('toggle', () => {
   if (d.open) document.querySelectorAll('details[name="faq"][open]').forEach(o => { if (o !== d) o.open = false; });
 }));
+
+/* ── «Цены»: свиток — выбор формата меняет цену, срок и кнопку ── */
+{
+  const sc = document.querySelector('.pscroll');
+  if (sc) {
+    const out = sc.querySelector('.pscroll-out'), btn = sc.querySelector('.btn');
+    sc.addEventListener('submit', e => e.preventDefault());
+    sc.addEventListener('change', e => {
+      const r = e.target.closest('input[name="pk"]');
+      if (!r) return;
+      out.querySelector('b').textContent = r.dataset.price;
+      out.querySelector('.mono').textContent = r.dataset.term;
+      out.classList.remove('is-swap'); void out.offsetWidth; out.classList.add('is-swap');
+      btn.querySelector('span').textContent = r.dataset.cta;
+      btn.dataset.kind = r.dataset.kind;
+      btn.setAttribute('href', 'index.html?kind=' + encodeURIComponent(r.dataset.kind) + '#contact');
+    });
+  }
+}
+
+/* ── «Работы»: карточки кейсов чуть следуют за курсором ── */
+{
+  const fan = document.querySelector('.wfan');
+  if (fan && matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const hero = fan.closest('.page-hero');
+    let raf = 0, mx = 0, my = 0;
+    hero.addEventListener('pointermove', e => {
+      const r = hero.getBoundingClientRect();
+      mx = (e.clientX - r.left) / r.width - .5; my = (e.clientY - r.top) / r.height - .5;
+      if (!raf) raf = requestAnimationFrame(() => { raf = 0; fan.style.transform = `translate3d(${(mx * 18).toFixed(1)}px,${(my * 14).toFixed(1)}px,0)`; });
+    });
+    hero.addEventListener('pointerleave', () => { fan.style.transform = ''; });
+    fan.style.transition = 'transform .6s cubic-bezier(.2,.7,.2,1)';
+  }
+}
+
+/* ── меню на компьютере: справа картинка раздела, меняется при наведении на пункт ── */
+{
+  const m = document.getElementById('menu');
+  if (m && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    const up = (document.querySelector('link[rel="stylesheet"][href*="tune.css"]')?.getAttribute('href') || '').startsWith('../') ? '../' : '';
+    const pics = [[/works\.html/, 'cases/caraush-paired-800.webp'], [/#process/, 'conversation-625.webp'], [/prices\.html/, 'author-store-625.webp'],
+      [/#reviews/, 'author-profile-625.webp'], [/#faq/, 'evening-engraving-800.webp'], [/#contact/, 'cranes-960.webp'], [/index\.html$/, 'fuji-900.webp']];
+    const box = document.createElement('div');
+    box.className = 'menu-peek'; box.setAttribute('aria-hidden', 'true');
+    m.append(box);
+    let shown = '';
+    const show = src => {
+      if (!src || src === shown) return;
+      shown = src;
+      const img = new Image(); img.src = src; img.alt = ''; img.decoding = 'async';
+      box.append(img);
+      requestAnimationFrame(() => requestAnimationFrame(() => img.classList.add('on')));
+      const old = box.querySelectorAll('img');
+      if (old.length > 2) old[0].remove();
+    };
+    m.querySelectorAll('nav a').forEach((a, i) => {
+      const hit = pics.find(([re]) => re.test(a.getAttribute('href')));
+      if (!hit) return;
+      a.dataset.pic = up + 'assets/' + hit[1];
+      a.addEventListener('pointerenter', () => show(a.dataset.pic));
+      a.addEventListener('focus', () => show(a.dataset.pic));
+      if (i === 0) show(a.dataset.pic);
+    });
+  }
+}
