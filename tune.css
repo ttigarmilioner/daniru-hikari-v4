@@ -117,17 +117,34 @@ em{font-family:var(--serif);font-style:italic;font-weight:500;letter-spacing:-.0
 .bar.on-light .pill:not(.pill--accent):hover{background:rgb(20 20 20 / .08)}
 .bar.on-light .bar-menu{background:rgb(241 236 227 / .75);border-color:var(--paper-line)}
 
-.menu{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:96px var(--gutter) 32px;border:0;background:var(--ink);color:var(--fg);display:none;flex-direction:column;justify-content:space-between}
-.menu[open]{display:flex;animation:menu-in .45s var(--ease)}
-.menu::backdrop{background:rgb(0 0 0 / .5)}
+/* меню: раскрывается кругом света из кнопки, справа внизу встаёт солнце, пункты выезжают по очереди */
+.menu{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:104px var(--gutter) 32px;border:0;background:var(--ink);color:var(--fg);display:none;flex-direction:column;justify-content:space-between;overflow:hidden;isolation:isolate;clip-path:circle(0 at var(--ox,calc(100% - 40px)) var(--oy,40px));transition:clip-path .55s cubic-bezier(.7,0,.2,1)}
+.menu[open]{display:flex}
+.menu.is-on{clip-path:circle(150vmax at var(--ox,calc(100% - 40px)) var(--oy,40px));transition-duration:.85s}
+.menu::backdrop{background:transparent}
+.menu-sun{position:absolute;z-index:-1;right:-22vmax;bottom:-22vmax;width:62vmax;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 38% 34%,#f0694a,#c8321f 52%,#7d1d12);box-shadow:0 0 120px 30px rgb(200 50 31 / .28);transform:translateY(30%) scale(.7);opacity:0;transition:transform 1.2s var(--ease) .15s,opacity .8s var(--ease) .15s}
+.menu.is-on .menu-sun{transform:none;opacity:.92}
+.menu-kanji{position:absolute;z-index:-1;top:72px;right:calc(var(--gutter) - .06em);font:400 min(46vh,64vw)/1 var(--serif);color:rgb(236 232 225 / .045);pointer-events:none;transform:translateY(8%);transition:transform 1.4s var(--ease)}
+.menu.is-on .menu-kanji{transform:none}
 .menu nav{display:grid}
-.menu nav a{display:flex;align-items:baseline;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);font:500 clamp(2rem,9vw,3rem)/1.05 var(--ui);letter-spacing:-.04em}
-.menu nav small{color:var(--accent-text)}
-.menu-foot{display:flex;flex-wrap:wrap;gap:10px 24px;font-weight:600}
-.menu-close{position:absolute;top:20px;right:var(--gutter);width:44px;height:44px;border-radius:var(--radius);border:1px solid var(--line);background:var(--ink-2)}
+.menu nav a{position:relative;display:flex;align-items:baseline;gap:16px;padding:12px 0 10px;overflow:hidden;font:500 clamp(2.1rem,9.4vw,3.4rem)/1.08 var(--ui);letter-spacing:-.045em}
+.menu nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--line);transform:scaleX(0);transform-origin:0 50%;transition:transform .8s var(--ease) calc(.25s + var(--i) * .06s)}
+.menu nav small{color:var(--accent-text);opacity:0;transition:opacity .5s var(--ease) calc(.35s + var(--i) * .06s)}
+.menu nav span{display:inline-block;transform:translateY(105%);transition:transform .75s var(--ease) calc(.18s + var(--i) * .06s),translate .4s var(--ease),color .25s}
+.menu.is-on nav a::after{transform:none}
+.menu.is-on nav small{opacity:1}
+.menu.is-on nav span{transform:none}
+.menu nav a:hover span,.menu nav a:focus-visible span{translate:10px 0;font-style:italic;font-family:var(--serif);letter-spacing:-.02em;color:#fff}
+.menu nav a:active span{color:var(--accent-text)}
+.menu nav a[aria-current] span::after{content:"";display:inline-block;width:.16em;height:.16em;margin-left:.22em;border-radius:50%;background:var(--accent-hi);vertical-align:.7em;box-shadow:0 0 10px rgb(224 72 47 / .8)}
+.menu-foot{display:flex;flex-wrap:wrap;gap:10px 24px;font-weight:600;opacity:0;transform:translateY(10px);transition:opacity .6s var(--ease) .55s,transform .6s var(--ease) .55s}
+.menu.is-on .menu-foot{opacity:1;transform:none}
+.menu-foot a{padding:8px 0;border-bottom:1px solid rgb(236 232 225 / .3)}
+.menu-close{position:absolute;top:14px;right:var(--gutter);width:44px;height:44px;border-radius:var(--radius);border:1px solid var(--line);background:rgb(30 30 31 / .6);color:var(--fg);transition:transform .5s var(--ease)}
+.menu.is-on .menu-close{transform:rotate(90deg)}
+html:not(.motion) .menu,html:not(.motion) .menu *{transition:none!important}
 .menu-close span{top:21px}
 .menu-close span:first-child{transform:rotate(45deg)}.menu-close span:last-child{transform:rotate(-45deg)}
-@keyframes menu-in{from{opacity:0;transform:translateY(-12px)}}
 
 /* ── закреплённые сцены: в режиме движения секция высокая, экран внутри прилипает ── */
 .pin{position:relative}

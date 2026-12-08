@@ -9,7 +9,7 @@
 <link rel="icon" href="assets/dh-icon-84.webp" type="image/webp">
 <link rel="preload" href="fonts/ui.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/guide.webp" as="image" type="image/webp">
-<link rel="stylesheet" href="tune.css?v=20261208d">
+<link rel="stylesheet" href="tune.css?v=20261208e">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -47,19 +47,21 @@
 
 <dialog class="menu" id="menu" aria-label="Меню">
   <nav aria-label="Разделы сайта">
-    <a href="works.html"><small class="mono">01</small>Работы</a>
-    <a href="#process"><small class="mono">02</small>Как работаю</a>
-    <a href="prices.html"><small class="mono">03</small>Форматы и цены</a>
-    <a href="#reviews"><small class="mono">04</small>Отзывы</a>
-    <a href="#faq"><small class="mono">05</small>Вопросы</a>
-    <a href="#contact" data-contact><small class="mono">06</small>Обсудить проект</a>
+    <a href="works.html" style="--i:0"><small class="mono">01</small><span>Работы</span></a>
+    <a href="#process" style="--i:1"><small class="mono">02</small><span>Как работаю</span></a>
+    <a href="prices.html" style="--i:2"><small class="mono">03</small><span>Форматы и цены</span></a>
+    <a href="#reviews" style="--i:3"><small class="mono">04</small><span>Отзывы</span></a>
+    <a href="#faq" style="--i:4"><small class="mono">05</small><span>Вопросы</span></a>
+    <a href="#contact" data-contact style="--i:5"><small class="mono">06</small><span>Обсудить проект</span></a>
   </nav>
   <div class="menu-foot">
     <a href="https://t.me/bestysad" target="_blank" rel="noopener">Telegram</a>
     <a href="https://profi.ru/profile/NisimuraDN/" target="_blank" rel="noopener">Профи.ру</a>
     <a href="https://www.avito.ru/8216974468" target="_blank" rel="noopener">Авито</a>
   </div>
-  <form method="dialog"><button class="menu-close" type="submit" aria-label="Закрыть меню"><span></span><span></span></button></form>
+  <button class="menu-close" type="button" aria-label="Закрыть меню"><span></span><span></span></button>
+  <span class="menu-kanji" aria-hidden="true">光</span>
+  <span class="menu-sun" aria-hidden="true"></span>
 </dialog>
 
 <main id="main">
@@ -401,6 +403,6 @@
   <symbol id="i-out" viewBox="0 0 24 24"><path d="M8 16 16 8M9 8h7v7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 
-<script src="tune.js?v=20261208d" defer></script>
+<script src="tune.js?v=20261208e" defer></script>
 </body>
 </html>

@@ -179,8 +179,24 @@ document.addEventListener('click', e => {
 
 /* ── меню ─────────────────────────────────────────── */
 const menuBtn = $('.bar-menu');
-menuBtn.addEventListener('click', () => { menu.showModal(); menuBtn.setAttribute('aria-expanded', 'true'); });
-menu.addEventListener('close', () => menuBtn.setAttribute('aria-expanded', 'false'));
+/* меню раскрывается кругом из кнопки и сворачивается обратно в неё */
+const openMenu = () => {
+  const r = menuBtn.getBoundingClientRect();
+  menu.style.setProperty('--ox', (r.left + r.width / 2) + 'px');
+  menu.style.setProperty('--oy', (r.top + r.height / 2) + 'px');
+  menu.showModal();
+  menuBtn.setAttribute('aria-expanded', 'true');
+  requestAnimationFrame(() => requestAnimationFrame(() => menu.classList.add('is-on')));
+};
+const closeMenu = () => {
+  if (!menu.open) return;
+  menu.classList.remove('is-on');
+  setTimeout(() => menu.close(), motion ? 520 : 0);
+};
+menuBtn.addEventListener('click', openMenu);
+$('.menu-close', menu).addEventListener('click', closeMenu);
+menu.addEventListener('cancel', e => { e.preventDefault(); closeMenu(); });
+menu.addEventListener('close', () => { menu.classList.remove('is-on'); menuBtn.setAttribute('aria-expanded', 'false'); });
 
 /* ── элементы сцен ────────────────────────────────── */
 const bar = $('#bar');
