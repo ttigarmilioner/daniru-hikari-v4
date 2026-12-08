@@ -584,7 +584,8 @@ html:not(.motion) .grain{animation:none}
 }
 
 /* ── телефоны и планшеты: свои сцены вместо колонки ── */
-.fnav{display:none}
+.fsum,.voices-all,.chat-head,.chat-reply{display:none}
+.fmore,.fmore-in{display:contents}
 /* сенсорные экраны: без размытия фона и плёночного зерна — их пересчёт на каждом кадре и давал лаги */
 @media (max-width:1023px),(hover:none){
   .pill,.bar-menu,.hero-card,.hello-dialog,.is-scrolled .bar{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
@@ -616,18 +617,78 @@ html:not(.motion) .grain{animation:none}
   .works-bar{display:flex}
 }
 @media (max-width:767px){
-  /* форматы: колода, которую листают пальцем, и закладки сверху */
-  .fnav{display:flex;gap:8px;margin:0 calc(-1 * var(--gutter)) 16px;padding:0 var(--gutter);overflow-x:auto;scrollbar-width:none}
-  .fnav::-webkit-scrollbar{display:none}
-  .fnav button{flex:none;min-height:40px;padding:0 16px;border-radius:var(--radius);border:1px solid var(--paper-line);background:transparent;color:var(--paper-muted);font:500 14px/1 var(--ui);transition:background-color .3s,color .3s,border-color .3s}
-  .fnav button.is-on{background:var(--paper-ink);border-color:var(--paper-ink);color:var(--paper)}
-  .fstack{display:flex;gap:12px;margin:0 calc(-1 * var(--gutter));padding:0 var(--gutter) 6px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--gutter);scrollbar-width:none;overscroll-behavior-x:contain}
-  .fstack::-webkit-scrollbar{display:none}
-  .fcard{flex:0 0 86%;scroll-snap-align:start;grid-template-rows:auto 1fr;transition:opacity .4s var(--ease),scale .5s var(--ease)}
-  .fstack.is-live .fcard:not(.is-on){opacity:.55;scale:.96}
-  .fcard-pic{aspect-ratio:4/3}
-  .fcard-body{padding:20px}
-  .fcard-n{font-size:3.4rem}
+  /* форматы: прайс-лист — строка с ценой, по нажатию раскрывается карточка */
+  .fstack{gap:10px}
+  .fcard{display:block}
+  .fsum{display:grid;grid-template-columns:56px minmax(0,1fr) auto 28px;align-items:center;gap:14px;width:100%;padding:12px 14px 12px 12px;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+  .fsum img{width:56px;height:56px;border-radius:10px;object-fit:cover}
+  .fsum-name{display:grid;gap:5px;font:600 1.15rem/1.1 var(--ui);letter-spacing:-.02em}
+  .fsum-name small{font-size:11px;font-weight:400;color:var(--paper-muted);letter-spacing:.06em}
+  .fsum-price{font:600 1.05rem/1 var(--ui);letter-spacing:-.02em;white-space:nowrap}
+  .fsum i{position:relative;width:28px;height:28px;border-radius:50%;border:1px solid var(--paper-line);transition:background-color .3s,transform .4s var(--ease)}
+  .fsum i::before,.fsum i::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:1.5px;margin:-.75px 0 0 -5px;background:currentColor;border-radius:1px}
+  .fsum i::after{transform:rotate(90deg);transition:transform .4s var(--ease)}
+  .fcard.is-open .fsum i{background:var(--paper-ink);color:var(--paper);border-color:var(--paper-ink)}
+  .fcard.is-open .fsum i::after{transform:rotate(0)}
+  .fmore{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease)}
+  .fcard.is-open .fmore{grid-template-rows:1fr}
+  .fmore-in{display:block;min-height:0;overflow:hidden}
+  .fcard-pic{aspect-ratio:16/9;margin:0 12px;border-radius:12px}
+  .fcard-body{padding:18px 16px 18px}
+  .fcard-top,.fcard-foot .price{display:none}
+  .fcard-foot{margin-top:0}
+  /* отзывы: главный отзыв и кнопка на все остальные */
+  .voice-pair{display:none}
+  .voices-all{display:flex;width:100%;margin-top:32px}
+  /* знакомство: переписка как в мессенджере */
+  .hello.hello-chat,.motion .hello.hello-chat{height:auto}
+  .hello-chat .pin,.motion .hello.hello-chat .pin{position:relative;display:block;height:auto;margin:0 var(--gutter);padding:0;overflow:hidden;transform:none;opacity:1;will-change:auto;border:1px solid var(--line);border-radius:var(--radius-l);background:#141415}
+  .hello.hello-chat{padding:88px 0 var(--section-y)}
+  .hello-chat .hello-pano{position:absolute;inset:0;margin:0;height:auto;border-radius:0;opacity:.22}
+  .hello-chat .hello-pano canvas{display:none}
+  .hello-chat .hello-pano img,.js.motion .hello-chat .hello-pano img{visibility:visible;transform:none}
+  .hello-chat .chat-head{position:relative;z-index:2;display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line);background:rgb(20 20 21 / .96)}
+  .chat-head>img:first-child{width:40px;height:40px;border-radius:50%;object-fit:cover}
+  .chat-head span{display:grid;gap:3px;flex:1}
+  .chat-head b{font:600 16px/1 var(--ui)}
+  .chat-head small{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+  .chat-head small::before{content:"";width:7px;height:7px;border-radius:50%;background:#4fbf73}
+  .chat-tg{width:22px;height:22px}
+  .hello-chat .hello-dialog{display:block;width:auto;margin:0;padding:18px 14px 8px;background:none!important;border:0;box-shadow:none}
+  .hello-chat .hello-face,.hello-chat .hello-name,.hello-chat .hello-seal,.hello-chat .hello-skip,.hello-chat .hello-foot{display:none}
+  .hello-chat .hello-lines{display:grid;gap:8px;justify-items:start}
+  .hello-chat .hl{position:relative;visibility:hidden;max-width:88%;padding:11px 14px 12px;border-radius:18px 18px 18px 6px;background:rgb(38 38 40 / .96);font:500 1.05rem/1.38 var(--ui);letter-spacing:-.01em;opacity:0;translate:0 10px;transition:opacity .35s var(--ease),translate .45s var(--ease),color .25s}
+  .hello.hello-chat .hl{grid-area:auto}
+  .hello.hello-chat .hl .ch{opacity:1}
+  .hello.hello-chat .hl mark{background:rgb(200 50 31 / .32)}
+  .hello-chat .hl.typing,.hello-chat .hl.in{visibility:visible;opacity:1;translate:0 0}
+  .hello-chat .hl.typing{color:transparent}
+  .hello.hello-chat .hl.typing mark{background:transparent;color:transparent}
+  .hello-chat .hl.typing::after{content:"";position:absolute;left:16px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:var(--muted);box-shadow:11px 0 0 var(--muted),22px 0 0 var(--muted);animation:dots 1s steps(2,jump-none) infinite}
+  @keyframes dots{50%{opacity:.35}}
+  .hello-chat .chat-reply{position:relative;z-index:2;display:flex;align-items:center;gap:10px;margin:10px 12px 12px;padding:6px 6px 6px 16px;border:1px solid var(--line);border-radius:999px;background:rgb(20 20 21 / .96);color:var(--muted);font-size:15px}
+  .chat-reply span{flex:1}
+  .chat-reply i{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--accent);color:#fff}
+  .chat-reply svg{width:18px;height:18px}
+}
+
+/* ── попап заявки ─────────────────────────────────── */
+html.modal-open{overflow:hidden}
+.brief-modal{width:min(640px,100% - 32px);max-width:none;max-height:min(92svh,920px);margin:auto;padding:0;border:1px solid var(--line);border-radius:var(--radius-l);background:var(--ink);color:var(--fg);overflow:auto;overscroll-behavior:contain;box-shadow:0 40px 120px -30px rgb(0 0 0 / .8)}
+.brief-modal::backdrop{background:rgb(8 8 9 / .74)}
+.brief-modal[open]{animation:modal-in .5s var(--ease)}
+.brief-modal[open]::backdrop{animation:fade-in .4s var(--ease)}
+@keyframes modal-in{from{opacity:0;transform:translateY(28px) scale(.98)}}
+@keyframes fade-in{from{opacity:0}}
+.brief-modal-in{position:relative;padding:clamp(24px,4vw,44px)}
+.brief-modal .h-mid{padding-right:56px}
+.brief-close{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:var(--radius);border:1px solid var(--line);background:var(--ink-2);cursor:pointer;transition:background-color .25s,transform .35s var(--ease)}
+.brief-close::before,.brief-close::after{content:"";position:absolute;left:50%;top:50%;width:16px;height:1.6px;margin:-.8px 0 0 -8px;border-radius:1px;background:var(--fg);transform:rotate(45deg)}
+.brief-close::after{transform:rotate(-45deg)}
+.brief-close:hover{background:var(--accent);transform:rotate(90deg)}
+@media (max-width:767px){
+  .brief-modal{width:100%;max-height:94svh;margin:auto 0 0;border-radius:20px 20px 0 0;border-bottom:0}
+  @keyframes modal-in{from{transform:translateY(100%)}}
 }
 
 @media (prefers-reduced-motion:reduce){

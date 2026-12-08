@@ -97,7 +97,7 @@ function canScrollInside(el, dy) {
 }
 if (motion && finePointer) {
   addEventListener('wheel', e => {
-    if (e.ctrlKey || menu.open || canScrollInside(e.target, e.deltaY)) return;
+    if (e.ctrlKey || menu.open || root.classList.contains('modal-open') || canScrollInside(e.target, e.deltaY)) return;
     if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
     e.preventDefault();
     const step = e.deltaMode === 1 ? e.deltaY * 40 : e.deltaMode === 2 ? e.deltaY * innerHeight : e.deltaY;

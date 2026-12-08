@@ -8,8 +8,8 @@
 <meta name="theme-color" content="#0f0f10">
 <link rel="icon" href="assets/dh-icon-84.webp" type="image/webp">
 <link rel="preload" href="fonts/ui.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="tune.css?v=20261208w">
-<link rel="stylesheet" href="pages.css?v=20261208w">
+<link rel="stylesheet" href="tune.css?v=20261208y">
+<link rel="stylesheet" href="pages.css?v=20261208y">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -69,7 +69,7 @@
         <ul class="ticks prow-items"><li>Структура и тексты по вашей информации</li><li>Дизайн под ваш бизнес</li><li>Вёрстка для телефона и компьютера</li><li>Форма заявки в почту или Telegram, домен и Метрика</li></ul>
         <div class="prow-price">
           <p class="prow-sum"><small>от</small> 20 000 ₽</p>
-          <p class="mono prow-term">срок от 5 рабочих дней</p>
+          <p class="mono prow-term">срок от 5 дней</p>
           <a class="btn btn--dark" href="index.html?kind=%D0%9B%D0%B5%D0%BD%D0%B4%D0%B8%D0%BD%D0%B3#contact">Обсудить лендинг<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
         <img class="prow-pic" src="assets/author-landing-625.webp" width="625" height="625" alt="" loading="lazy">
@@ -84,7 +84,7 @@
         <ul class="ticks prow-items"><li>Структура разделов и страниц</li><li>Каталог услуг или проектов</li><li>Квиз для сбора заявок по желанию</li><li>Админка, в которой вы сами меняете тексты и фото</li></ul>
         <div class="prow-price">
           <p class="prow-sum"><small>от</small> 20 000 ₽</p>
-          <p class="mono prow-term">срок от 10 рабочих дней</p>
+          <p class="mono prow-term">срок от 10 дней</p>
           <a class="btn btn--dark" href="index.html?kind=%D0%A1%D0%B0%D0%B9%D1%82+%D0%BA%D0%BE%D0%BC%D0%BF%D0%B0%D0%BD%D0%B8%D0%B8#contact">Обсудить сайт компании<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
         <img class="prow-pic" src="assets/author-company-625.webp" width="625" height="625" alt="" loading="lazy">
@@ -114,7 +114,7 @@
         <ul class="ticks prow-items"><li>От одной до трёх страниц</li><li>Портфолио или список услуг</li><li>Контакты и мессенджеры</li><li>Передача всех доступов</li></ul>
         <div class="prow-price">
           <p class="prow-sum"><small>от</small> 20 000 ₽</p>
-          <p class="mono prow-term">срок от 10 рабочих дней</p>
+          <p class="mono prow-term">срок от 10 дней</p>
           <a class="btn btn--dark" href="index.html?kind=%D0%A1%D0%B0%D0%B9%D1%82-%D0%B2%D0%B8%D0%B7%D0%B8%D1%82%D0%BA%D0%B0#contact">Обсудить визитку<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
         <img class="prow-pic" src="assets/author-profile-625.webp" width="625" height="625" alt="" loading="lazy">
@@ -129,7 +129,7 @@
         <ul class="ticks prow-items"><li>Правки текстов, цен и блоков</li><li>Исправление вёрстки на телефонах</li><li>Починка форм заявок</li><li>Перенос на другой хостинг, SSL, ускорение</li></ul>
         <div class="prow-price">
           <p class="prow-sum"><small>от</small> 7 000 ₽</p>
-          <p class="mono prow-term">срок от 1 рабочего дня</p>
+          <p class="mono prow-term">срок от 1 дня</p>
           <a class="btn btn--dark" href="index.html?kind=%D0%94%D0%BE%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%BA%D0%B0#contact">Обсудить доработку<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
         <img class="prow-pic" src="assets/conversation-625.webp" width="625" height="625" alt="" loading="lazy">
@@ -206,12 +206,55 @@
   <div class="wrap foot-bottom mono"><span>© 2026 Daniru Hikari</span><span>Шрифты Manrope и Literata · OFL</span><a href="#top">Наверх ↑</a></div>
 </footer>
 
+<dialog class="brief-modal" id="brief-modal" aria-labelledby="brief-modal-title">
+  <div class="brief-modal-in">
+    <button class="brief-close" type="button" aria-label="Закрыть"></button>
+    <h2 class="h-mid" id="brief-modal-title">Напишите <em>Даниру.</em></h2>
+    <p class="contact-lead">Оставьте имя и&nbsp;контакт&nbsp;— свяжусь, обсудим задачу, назову цену и&nbsp;срок.</p>
+    <div class="brief-slot"><form id="brief" novalidate data-telegram="https://t.me/bestysad">
+        <div class="ref" id="brief-ref" hidden><span>Ориентир: <b></b></span><button type="button" aria-label="Убрать ориентир из заявки">Убрать</button></div>
+        <div class="field"><label for="brief-name">Как вас зовут</label>
+          <input class="input" id="brief-name" name="name" type="text" maxlength="60" required autocomplete="name" aria-describedby="brief-name-error" placeholder="Имя">
+          <p class="field-error" id="brief-name-error" aria-live="polite"></p></div>
+        <div class="field-pair" role="group" aria-labelledby="brief-contact-label" aria-describedby="brief-contact-hint brief-contact-error">
+          <p class="field-label" id="brief-contact-label">Как с&nbsp;вами связаться</p>
+          <div class="field"><label class="sr-only" for="brief-phone">Телефон</label>
+            <span class="input-wrap"><span class="input-tag mono" aria-hidden="true">Тел.</span><input class="input" id="brief-phone" name="phone" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" placeholder="+7 (900) 000-00-00"></span></div>
+          <div class="field"><label class="sr-only" for="brief-tg">Telegram</label>
+            <span class="input-wrap"><img class="input-tag" src="assets/brands/telegram.svg" width="20" height="20" alt=""><input class="input" id="brief-tg" name="telegram" type="text" maxlength="40" autocapitalize="none" spellcheck="false" autocomplete="off" placeholder="@username"></span></div>
+          <p class="field-hint" id="brief-contact-hint">Достаточно одного: телефона или Telegram.</p>
+          <p class="field-error" id="brief-contact-error" aria-live="polite"></p>
+        </div>
+        <fieldset class="field"><legend>Что нужно <span>по желанию</span></legend>
+          <div class="kinds">
+            <label><input type="radio" name="kind" value="Лендинг"><span>Лендинг</span></label>
+            <label><input type="radio" name="kind" value="Сайт компании"><span>Сайт компании</span></label>
+            <label><input type="radio" name="kind" value="Магазин"><span>Магазин</span></label>
+            <label><input type="radio" name="kind" value="Сайт-визитка"><span>Визитка</span></label>
+            <label><input type="radio" name="kind" value="Доработка"><span>Доработка</span></label>
+          </div>
+        </fieldset>
+        <div class="field"><label for="brief-task">Коротко о&nbsp;задаче <span>по желанию</span></label>
+          <textarea class="input" id="brief-task" name="task" rows="2" maxlength="1200" placeholder="Например: магазин керамики, есть фотографии"></textarea></div>
+        <button class="btn btn--accent btn--block" type="submit">Отправить заявку<svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      </form>
+      <div class="done" id="brief-done" tabindex="-1" hidden>
+        <h3><span class="hanko" aria-hidden="true">光</span><span id="done-title"></span></h3>
+        <p id="done-text"></p>
+        <pre id="done-message" hidden></pre>
+        <div class="done-row"><a class="btn btn--accent" id="done-tg" target="_blank" rel="noopener" hidden>Открыть Telegram<svg aria-hidden="true"><use href="#i-out"/></svg></a><button class="link" type="button" id="done-copy" hidden>Скопировать текст</button><button class="link" type="button" id="done-new">Написать ещё</button></div>
+        <p class="status" id="done-status" role="status"></p>
+      </div></div>
+  </div>
+</dialog>
+
 <div class="grain" aria-hidden="true"></div>
 <div class="cursor" aria-hidden="true"><span></span></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-out" viewBox="0 0 24 24"><path d="M8 16 16 8M9 8h7v7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
-<script src="page.js?v=20261208w" defer></script>
+<script src="page.js?v=20261208y" defer></script>
+<script src="brief.js?v=20261208y" defer></script>
 </body>
 </html>

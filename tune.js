@@ -160,7 +160,7 @@ function canScrollInside(el, dy) {
 }
 if (motion && finePointer) {
   addEventListener('wheel', e => {
-    if (e.ctrlKey || menu.open || canScrollInside(e.target, e.deltaY)) return;
+    if (e.ctrlKey || menu.open || root.classList.contains('modal-open') || canScrollInside(e.target, e.deltaY)) return;
     if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
     e.preventDefault();
     const step = e.deltaMode === 1 ? e.deltaY * 40 : e.deltaMode === 2 ? e.deltaY * innerHeight : e.deltaY;
@@ -210,6 +210,8 @@ menu.addEventListener('close', () => { menu.classList.remove('is-on'); menuBtn.s
 /* ── элементы сцен ────────────────────────────────── */
 const bar = $('#bar');
 const pathSun = $('.path-sun'), helloPin = $('.hello .pin');
+const chatQuery = matchMedia('(max-width: 767px)');
+let chatMode = false;
 const hero = $('.hero'), heroGuide = $('.hero-guide'), heroArt = $('.hero-art'), heroMark = $('.mark') || hero, path = $('.path'), hello = $('.hello'), works = $('.works'), process = $('.process'), formats = $('.formats');
 const contact = $('.contact'), foot = $('.foot'), footMark = $('.foot-mark'), contactFrame = $('.contact-frame'), contactGuide = $('.contact-guide');
 const lightSections = [works, process, formats];
@@ -276,7 +278,9 @@ function measure() {
     works.style.setProperty('--len', (trackShift + innerHeight * 1.15) + 'px');
   } else { trackShift = 0; works.style.removeProperty('--len'); }
   path.style.setProperty('--len', '330vh');
-  hello.style.setProperty('--len', '380vh');
+  chatMode = chatQuery.matches;
+  hello.classList.toggle('hello-chat', chatMode);
+  if (chatMode) hello.style.removeProperty('--len'); else hello.style.setProperty('--len', '380vh');
   process.style.setProperty('--len', '460vh');
   fit();
   track.style.removeProperty('transform');
@@ -336,7 +340,7 @@ function update() {
 
   /* знакомство: пиксели → картинка, реплики печатаются прокруткой */
   r = hello.getBoundingClientRect();
-  if (near(r)) {
+  if (near(r) && !chatMode) {
     const run = r.height - vh, q = clamp(-r.top / run);
     const t = clamp((vh - r.top) / (vh + run * .22));
     drawPano(t >= 1 ? 1 : Math.round(2 + Math.pow(1 - t, 2) * 64));
@@ -426,6 +430,7 @@ addEventListener('scroll', schedule, {passive: true});
 let resizeTimer;
 addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(measure, 120); });
 wideQuery.addEventListener('change', measure);
+chatQuery.addEventListener('change', measure);
 document.fonts.ready.then(measure);
 measure();
 
@@ -478,154 +483,39 @@ if (motion && finePointer) {
   document.addEventListener('pointerleave', () => { mx = my = -100; });
 }
 
-/* ── заявка ───────────────────────────────────────── */
-const form = $('#brief');
-const DRAFT = 'hikari-brief';
-const readDraft = () => { try { return JSON.parse(sessionStorage.getItem(DRAFT)) || {}; } catch { return {}; } };
-const writeDraft = patch => { try { sessionStorage.setItem(DRAFT, JSON.stringify({...readDraft(), ...patch})); } catch {} };
-function phoneDigits(v) {
-  v = v.trim();
-  const d = v.replace(/\D/g, '');
-  return (v.startsWith('+7') || /^[78]/.test(d) && (v.startsWith('8') || v.startsWith('7') || d.length > 10) ? d.slice(1) : d).slice(0, 10);
-}
-function formatPhone(v, final = false) {
-  const d = phoneDigits(v);
-  if (!d) return !final && /\d/.test(v) ? '+7 (' : '';
-  let out = '+7 (' + d.slice(0, 3);
-  if (d.length >= 3) out += ') ' + d.slice(3, 6);
-  if (d.length >= 6) out += '-' + d.slice(6, 8);
-  if (d.length >= 8) out += '-' + d.slice(8, 10);
-  return out;
-}
-const tgName = v => v.trim().replace(/^(https?:\/\/)?(t\.me|telegram\.me)\//i, '').replace(/^@/, '');
-if (form) {
-  const done = $('#brief-done'), ref = $('#brief-ref'), status = $('#done-status');
-  const name = $('#brief-name'), phone = $('#brief-phone'), tg = $('#brief-tg'), task = $('#brief-task');
-  const telegram = form.dataset.telegram;
-  let reference = '';
-  const kind = () => form.elements.kind.value;
-  const setReference = title => { reference = title || ''; ref.hidden = !reference; $('b', ref).textContent = reference ? '«' + reference + '»' : ''; };
-  $('button', ref).addEventListener('click', () => { setReference(''); writeDraft({ref: ''}); });
-  function checkName() {
-    const message = name.value.trim().length < 2 ? 'Напишите, как к вам обращаться.' : '';
-    name.setAttribute('aria-invalid', String(!!message));
-    $('#brief-name-error').textContent = message;
-    return !message;
-  }
-  function checkContact() {
-    const p = phone.value.trim(), t = tgName(tg.value);
-    const phoneBad = p && phoneDigits(p).length !== 10, tgBad = t && !/^[A-Za-z0-9_]{5,32}$/.test(t);
-    let message = '';
-    if (!p && !t) message = 'Оставьте телефон или Telegram — по нему я свяжусь.';
-    else if (phoneBad) message = 'Проверьте номер: после +7 нужно 10 цифр.';
-    else if (tgBad) message = 'Ник в Telegram — от 5 символов: латиница, цифры и «_».';
-    phone.setAttribute('aria-invalid', String(!p && !t || !!phoneBad));
-    tg.setAttribute('aria-invalid', String(!p && !t || !!tgBad));
-    $('#brief-contact-error').textContent = message;
-    return !message;
-  }
-  phone.addEventListener('input', e => { if (e.inputType && e.inputType.startsWith('delete')) return; phone.value = formatPhone(phone.value); });
-  phone.addEventListener('blur', () => { if (phone.value) phone.value = formatPhone(phone.value, true); if (phone.value || tg.value) checkContact(); });
-  tg.addEventListener('blur', () => { const t = tgName(tg.value); tg.value = t ? '@' + t : ''; if (phone.value || tg.value) checkContact(); });
-  name.addEventListener('blur', () => { if (name.value) checkName(); });
-  const save = () => writeDraft({name: name.value, phone: phone.value, tg: tg.value, task: task.value, kind: kind(), ref: reference});
-  for (const field of [name, phone, tg, task]) field.addEventListener('input', () => {
-    if (field === name && name.getAttribute('aria-invalid') === 'true') checkName();
-    if ((field === phone || field === tg) && $('#brief-contact-error').textContent) checkContact();
-    save();
-  });
-  form.addEventListener('change', save);
-  const draft = readDraft();
-  name.value = draft.name || ''; phone.value = draft.phone || ''; tg.value = draft.tg || ''; task.value = draft.task || '';
-  if (draft.kind) { const radio = $$('input[name="kind"]', form).find(r => r.value === draft.kind); if (radio) radio.checked = true; }
-  if (draft.ref) setReference(draft.ref);
-  /* пришли со страницы цен или кейса: формат и кейс уже выбраны */
-  const params = new URLSearchParams(location.search);
-  if (params.get('kind')) { const radio = $('input[name="kind"]', form).find(r => r.value === params.get('kind')); if (radio) radio.checked = true; }
-  if (params.get('ref')) setReference(params.get('ref'));
-  if (params.has('kind') || params.has('ref')) { save(); history.replaceState(null, '', location.pathname + location.hash); }
-
-  const contacts = () => [phone.value.trim() && 'тел. ' + phone.value.trim(), tgName(tg.value) && 'Telegram @' + tgName(tg.value)].filter(Boolean);
-  const message = () => ['Здравствуйте! Хочу обсудить сайт.', 'Имя: ' + name.value.trim(),
-    phone.value.trim() && 'Телефон: ' + phone.value.trim(), tgName(tg.value) && 'Telegram: @' + tgName(tg.value),
-    kind() && 'Формат: ' + kind(), reference && 'Ориентир из портфолио: «' + reference + '»', task.value.trim() && 'Задача: ' + task.value.trim()].filter(Boolean).join('\n');
-  async function deliver() {
-    if (!/^https?:$/.test(location.protocol) || location.hostname.endsWith('.github.io')) return false;
-    try {
-      const reply = (name.value.trim() + '; ' + contacts().join('; ')).slice(0, 150);
-      const response = await fetch('/api/requests', {method: 'POST', headers: {'Content-Type': 'application/json'}, signal: AbortSignal.timeout(7000),
-        body: JSON.stringify({id: crypto.randomUUID(), kind: kind() || 'Пока не знаю', task: task.value.trim() || 'Без комментария', reply, reference})});
-      return response.status === 201;
-    } catch { return false; }
-  }
-  form.addEventListener('submit', async e => {
-    e.preventDefault();
-    const okName = checkName(), okContact = checkContact();
-    if (!okName) { name.focus(); return; }
-    if (!okContact) { (phone.value || !tg.value ? phone : tg).focus(); return; }
-    const button = $('[type="submit"]', form), text = message();
-    button.disabled = true;
-    const delivered = await deliver();
-    button.disabled = false;
-    status.textContent = '';
-    $('#done-title').textContent = delivered ? 'Заявка принята' : 'Остался один шаг';
-    $('#done-text').textContent = delivered
-      ? `Спасибо, ${name.value.trim()}! Свяжусь с вами: ${contacts().join(', ')}.`
-      : 'Заявка собрана. Откройте Telegram — текст уже будет в поле ввода, останется нажать «Отправить». Если Telegram нет, скопируйте текст и пришлите на Профи.ру.';
-    $('#done-message').textContent = text; $('#done-message').hidden = delivered;
-    $('#done-tg').href = telegram + '?text=' + encodeURIComponent(text); $('#done-tg').hidden = delivered;
-    $('#done-copy').hidden = delivered;
-    form.hidden = true; done.hidden = false; done.focus({preventScroll: true});
-    if (delivered) { try { sessionStorage.removeItem(DRAFT); } catch {} form.reset(); setReference(''); }
-  });
-  $('#done-copy').addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText($('#done-message').textContent); status.textContent = 'Текст заявки скопирован.'; }
-    catch { const range = document.createRange(); range.selectNodeContents($('#done-message')); getSelection().removeAllRanges(); getSelection().addRange(range); status.textContent = 'Текст выделен — скопируйте его.'; }
-  });
-  $('#done-new').addEventListener('click', () => { done.hidden = true; form.hidden = false; name.focus(); });
-
-  /* любая кнопка «Обсудить…» ведёт к форме и подставляет формат */
-  document.addEventListener('click', e => {
-    const trigger = e.target.closest('[data-contact]');
-    if (!trigger) return;
-    e.preventDefault();
-    if (menu.open) menu.close();
-    if (trigger.dataset.kind) { const radio = $$('input[name="kind"]', form).find(r => r.value === trigger.dataset.kind); if (radio) radio.checked = true; }
-    save();
-    done.hidden = true; form.hidden = false;
-    goTo($('#contact'));
-    setTimeout(() => name.focus({preventScroll: true}), motion ? 1400 : 0);
-  });
-}
-
 /* ── FAQ: открыт только один вопрос (запасной вариант для браузеров без details[name]) ── */
 document.querySelectorAll('details[name="faq"]').forEach(d => d.addEventListener('toggle', () => {
   if (d.open) document.querySelectorAll('details[name="faq"][open]').forEach(o => { if (o !== d) o.open = false; });
 }));
 
-/* ── телефоны: колода форматов с закладками, прогресс ленты работ ── */
+/* ── телефоны: прайс-лист форматов, переписка в «знакомстве», прогресс ленты работ ── */
 (() => {
-  const deck = $('.fstack'), chips = $$('.fnav button'), fc = $$('.fcard');
-  if (deck && chips.length) {
-    let cur = -1, q = false;
-    const sync = () => {
-      q = false;
-      if (getComputedStyle(deck).display !== 'flex') return;
-      const step = fc[1] ? fc[1].offsetLeft - fc[0].offsetLeft : 1;
-      const i = Math.max(0, Math.min(fc.length - 1, Math.round(deck.scrollLeft / step)));
-      deck.classList.add('is-live');
-      if (i === cur) return;
-      cur = i;
-      fc.forEach((c, k) => c.classList.toggle('is-on', k === i));
-      chips.forEach((b, k) => b.classList.toggle('is-on', k === i));
-      const b = chips[i], nav = b.parentElement;
-      nav.scrollTo({left: b.offsetLeft - (nav.clientWidth - b.offsetWidth) / 2, behavior: motion ? 'smooth' : 'auto'});
-    };
-    deck.addEventListener('scroll', () => { if (!q) { q = true; requestAnimationFrame(sync); } }, {passive: true});
-    chips.forEach((b, k) => b.addEventListener('click', () => deck.scrollTo({left: fc[k].offsetLeft - fc[0].offsetLeft, behavior: motion ? 'smooth' : 'auto'})));
-    addEventListener('resize', () => { cur = -1; sync(); });
-    sync();
-  }
+  /* форматы на телефоне: строка-прайс раскрывает карточку, открыта одна */
+  const fcs = $$('.fcard');
+  fcs.forEach((c, i) => {
+    const pic = $('.fcard-pic', c), body = $('.fcard-body', c), price = $('.price', c);
+    if (!pic || !body || !price) return;
+    const more = document.createElement('div'), inner = document.createElement('div');
+    more.className = 'fmore'; more.id = 'fmore-' + i; inner.className = 'fmore-in';
+    pic.before(more); inner.append(pic, body); more.append(inner);
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'fsum';
+    b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', more.id);
+    const img = document.createElement('img');
+    img.src = $('img', pic).getAttribute('src'); img.alt = ''; img.width = img.height = 56; img.loading = 'lazy';
+    const nm = document.createElement('span'); nm.className = 'fsum-name';
+    nm.append($('.fcard-top span', c).textContent);
+    const sm = document.createElement('small'); sm.className = 'mono'; sm.textContent = $('.mono', price).textContent; nm.append(sm);
+    const pr = document.createElement('span'); pr.className = 'fsum-price'; pr.textContent = price.firstChild.textContent.trim();
+    const ic = document.createElement('i'); ic.setAttribute('aria-hidden', 'true');
+    b.append(img, nm, pr, ic);
+    c.prepend(b);
+    b.addEventListener('click', () => {
+      const open = !c.classList.contains('is-open');
+      fcs.forEach(o => { o.classList.remove('is-open'); $('.fsum', o)?.setAttribute('aria-expanded', 'false'); });
+      if (open) { c.classList.add('is-open'); b.setAttribute('aria-expanded', 'true'); }
+    });
+  });
   const rail = $('.works-rail'), wbar = $('.works-line i'), widx = $('.works-idx b'), wc = $$('.work');
   if (rail && wbar) {
     let q = false;
@@ -641,4 +531,25 @@ document.querySelectorAll('details[name="faq"]').forEach(d => d.addEventListener
       });
     }, {passive: true});
   }
+})();
+
+/* ── знакомство на телефоне: реплики приходят по одной, перед каждой — «печатает…» ── */
+(() => {
+  const box = $('.hello'), msgs = $$('.hello .hl');
+  if (!box || !msgs.length) return;
+  let started = false;
+  const play = () => {
+    if (started || !box.classList.contains('hello-chat')) return;
+    started = true;
+    if (!motion) { msgs.forEach(m => m.classList.add('in')); return; }
+    let i = 0;
+    const next = () => {
+      const m = msgs[i++];
+      if (!m) return;
+      m.classList.add('typing');
+      setTimeout(() => { m.classList.remove('typing'); m.classList.add('in'); setTimeout(next, 260); }, 650 + Math.min(900, m.textContent.length * 9));
+    };
+    next();
+  };
+  new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { play(); if (started) o.disconnect(); } }), {rootMargin: '0px 0px -30% 0px'}).observe($('.hello .pin'));
 })();
