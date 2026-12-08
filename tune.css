@@ -64,15 +64,35 @@ em{font-family:var(--serif);font-style:italic;font-weight:500;letter-spacing:-.0
 
 /* ── прелоадер ────────────────────────────────────── */
 .loader{display:none}
-.js .loader{position:fixed;inset:0;z-index:300;display:grid;place-items:center;background:var(--ink);transition:clip-path 1s var(--ease);clip-path:inset(0 0 0 0)}
-.js .loader.is-out{clip-path:inset(0 0 100% 0)}
+@property --r{syntax:"<length>";inherits:false;initial-value:0px}
+.js .loader{position:fixed;inset:0;z-index:300;display:grid;place-items:center;background:var(--ink);--r:0px;-webkit-mask:radial-gradient(circle at var(--sx,50%) var(--sy,50%),transparent var(--r),#000 calc(var(--r) + 1px));mask:radial-gradient(circle at var(--sx,50%) var(--sy,50%),transparent var(--r),#000 calc(var(--r) + 1px));transition:--r 1.3s cubic-bezier(.7,0,.2,1)}
+.js .loader.is-open{--r:160vmax}
+.loader-word{position:absolute;left:0;right:0;top:calc(50% + min(15vmin,110px) + 34px);text-align:center;color:var(--muted);opacity:0;animation:fade-up .7s var(--ease) .9s forwards}
+.loader-word b{color:var(--accent-text);font-weight:500;margin-right:.6em}
+.loader-line{position:absolute;left:var(--gutter);right:var(--gutter);bottom:62px;height:1px;background:rgb(255 255 255 / .1)}
+.loader-line i{position:absolute;inset:0;background:var(--accent-hi);transform-origin:0 50%;transform:scaleX(var(--p,0));box-shadow:0 0 12px rgb(224 72 47 / .7)}
+.loader-name .lit{color:var(--accent-text)}
+.loader-kanji path{transition:stroke .45s var(--ease)}
+.loader-kanji{transition:filter .5s var(--ease),opacity .45s var(--ease),transform .6s var(--ease)}
+.loader.is-lit .loader-kanji path{stroke:var(--accent-hi)}
+.loader.is-lit .loader-kanji{filter:drop-shadow(0 0 22px rgb(224 72 47 / .75))}
+.loader.is-sun .loader-kanji{opacity:0;transform:scale(.7)}
+.loader-word,.loader-line,.loader-count,.loader-name{transition:opacity .4s var(--ease)}
+.loader.is-sun .loader-word,.loader.is-sun .loader-line,.loader.is-sun .loader-count,.loader.is-sun .loader-name{opacity:0}
+.loader.is-sun .loader-word{animation:fade-out .35s var(--ease) forwards}
+@keyframes fade-out{from{opacity:1}to{opacity:0}}
+.loader-sun{display:none}
+.js .loader-sun{position:fixed;left:0;top:0;z-index:301;display:block;width:var(--sd,200px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 40% 36%,#ff9070,#e0482f 50%,#a8281a);box-shadow:0 0 70px 14px rgb(224 72 47 / .42);pointer-events:none;opacity:0;transform:translate3d(var(--x,50vw),var(--y,50vh),0) translate(-50%,-50%) scale(var(--s,0));transition:transform .75s var(--ease),opacity .4s var(--ease)}
+.js .loader-sun.on{opacity:1}
+.js .loader-sun.fly{transition:transform 1.15s cubic-bezier(.7,0,.2,1),opacity .9s var(--ease) .75s}
+.js .loader-sun.is-gone{display:none}
+@keyframes fade-up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .js .loader.is-gone{display:none}
 .loader-kanji{width:min(30vmin,220px);overflow:visible}
 .loader-kanji path{fill:none;stroke:var(--fg);stroke-width:6.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:stroke .42s var(--ease) calc(.15s + var(--i)*.2s) forwards}
-.loader-seal{position:absolute;left:calc(50% + min(15vmin,110px));top:calc(50% + min(8vmin,60px));width:min(11vmin,84px);height:auto;opacity:0;transform:scale(1.6) rotate(-14deg);animation:seal .45s var(--ease) 1.5s forwards}
-.loader-count{position:absolute;left:var(--gutter);bottom:24px;color:var(--muted)}
+.loader-count{position:absolute;left:var(--gutter);bottom:26px;color:var(--muted)}
 .loader-count b{color:var(--fg);font-weight:500;font-variant-numeric:tabular-nums}
-.loader-name{position:absolute;right:var(--gutter);bottom:24px;color:var(--muted)}
+.loader-name{position:absolute;right:var(--gutter);bottom:26px;color:var(--muted)}
 @keyframes stroke{to{stroke-dashoffset:0}}
 @keyframes seal{to{opacity:1;transform:none}}
 .intro body{overflow:hidden}
@@ -499,6 +519,9 @@ html:not(.motion) .grain{animation:none}
   .faq-list{grid-column:1/-1}
   .contact-art{grid-column:1/-1;max-width:560px;margin-inline:auto;width:100%}
   .contact-copy{grid-column:1/-1}
+}
+@media (min-width:768px) and (max-width:900px){
+  .hero-guide{left:50%;height:min(64svh,70vw)}
 }
 @media (max-width:767px){
   body{font-size:16px}

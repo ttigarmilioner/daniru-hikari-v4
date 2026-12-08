@@ -180,6 +180,37 @@ html:not(.has-cursor) .windex-sum,html:not(.has-cursor) .windex-kind{grid-column
 .faq--page{padding-top:var(--section-y)}
 .faq--page .faq-grid{border-top:0;padding-top:0}
 
+/* Работы: свободная сетка с воздухом */
+.wgrid-wrap{padding-bottom:clamp(96px,12vw,200px)}
+.wgrid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2.2vw,36px);row-gap:clamp(56px,7vw,120px);align-items:start}
+.wgrid-item{grid-column:var(--c)/span var(--s);margin-top:calc(var(--mt) * 1vw)}
+.wgrid-link{display:block;color:var(--paper-ink)}
+.wgrid-frame{display:block;background:#d6cec0}
+.wgrid-frame img{width:100%;height:100%;object-fit:cover;transition:scale .9s var(--ease)}
+.wgrid-frame img.is-top{object-position:50% 0}
+.wgrid-phone{display:block;max-width:300px}
+.wgrid-phone img{transition:scale .9s var(--ease)}
+.wgrid-link:hover .wgrid-frame img,.wgrid-link:hover .wgrid-phone img{scale:1.03}
+.wgrid-cap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:16px;row-gap:6px;align-items:baseline;margin-top:18px;padding-top:14px;border-top:1px solid var(--paper-line);transition:border-color .4s}
+.wgrid-num{grid-row:1/3;color:var(--paper-muted)}
+.wgrid-title{font:500 clamp(1.3rem,.9rem + 1vw,2.1rem)/1.05 var(--ui);letter-spacing:-.035em;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;padding-bottom:3px;justify-self:start;transition:background-size .5s var(--ease),color .3s}
+.wgrid-kind{grid-column:2;color:var(--paper-muted)}
+.wgrid-arrow{grid-row:1/3;grid-column:3;width:22px;height:22px;align-self:center;transition:transform .5s var(--ease),color .3s}
+.wgrid-link:hover .wgrid-cap{border-color:var(--paper-ink)}
+.wgrid-link:hover .wgrid-title{color:var(--accent-ink);background-size:100% 1px}
+.wgrid-link:hover .wgrid-arrow{transform:rotate(-45deg);color:var(--accent-ink)}
+.is-phone .wgrid-cap{max-width:300px}
+.wgrid-item:nth-child(5) .wgrid-title{font-size:clamp(1.6rem,1rem + 2vw,3.4rem)}
+@media (max-width:1180px){
+  .wgrid-item{grid-column:var(--tc)/span var(--ts);margin-top:calc(var(--mt) * .7vw)}
+}
+@media (max-width:767px){
+  .wgrid{display:flex;flex-direction:column;row-gap:64px}
+  .wgrid-item{margin-top:0;width:100%}
+  .wgrid-item:nth-child(even){width:82%;margin-left:auto}
+  .wgrid-item.is-phone{width:64%}
+  .wgrid-item:nth-child(5) .wgrid-frame{aspect-ratio:4/3 !important}
+}
 @media (max-width:1023px){
   .case-intro{grid-template-columns:1fr}
   .case-actions{justify-content:flex-start}

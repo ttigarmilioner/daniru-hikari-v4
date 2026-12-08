@@ -84,7 +84,7 @@ if (motion && !location.hash) {
   root.classList.add('intro');
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   scrollTo(0, 0);
-  const count = $('b', loader);
+  const count = $('.loader-count b', loader), line = $('.loader-line', loader), sun = $('.loader-sun');
   const t0 = performance.now(), minTime = 2100;
   let loaded = document.readyState === 'complete';
   addEventListener('load', () => { loaded = true; }, {once: true});
@@ -92,12 +92,42 @@ if (motion && !location.hash) {
     const t = now - t0;
     const shown = Math.min(loaded ? 100 : 92, Math.round(100 * clamp(t / minTime)));
     count.textContent = shown;
+    line.style.setProperty('--p', (shown / 100).toFixed(3));
     if ((loaded && t >= minTime) || t > 4500) {
       count.textContent = 100;
-      loader.classList.add('is-out');
-      setTimeout(reveal, 250);
-      setTimeout(() => loader.classList.add('is-gone'), 1100);
+      line.style.setProperty('--p', 1);
+      dawn();
     } else requestAnimationFrame(tick);
+  };
+  /* 光 вспыхивает, становится солнцем, солнце улетает на своё место на картине, и от него раскрывается сайт */
+  const dawn = () => {
+    loader.classList.add('is-lit');
+    setTimeout(() => {
+      const k = $('.loader-kanji', loader).getBoundingClientRect();
+      const a = $('.hero-art').getBoundingClientRect();
+      const d = Math.max(60, a.width * .245);
+      const tx = Math.min(innerWidth + d / 3, a.left + a.width * .772), ty = Math.max(d / 3, a.top + a.height * .159);
+      sun.style.setProperty('--sd', d + 'px');
+      sun.style.setProperty('--x', (k.left + k.width / 2) + 'px');
+      sun.style.setProperty('--y', (k.top + k.height / 2) + 'px');
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        sun.style.setProperty('--s', (k.width * .7 / d).toFixed(3));
+        sun.classList.add('on');
+        loader.classList.add('is-sun');
+      }));
+      setTimeout(() => {
+        loader.style.setProperty('--sx', tx + 'px');
+        loader.style.setProperty('--sy', ty + 'px');
+        sun.classList.add('fly');
+        sun.classList.remove('on');
+        sun.style.setProperty('--x', tx + 'px');
+        sun.style.setProperty('--y', ty + 'px');
+        sun.style.setProperty('--s', 1);
+        loader.classList.add('is-open');
+        setTimeout(reveal, 200);
+      }, 800);
+      setTimeout(() => { loader.classList.add('is-gone'); sun.classList.add('is-gone'); }, 3000);
+    }, 480);
   };
   requestAnimationFrame(tick);
 } else {
