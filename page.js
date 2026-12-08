@@ -86,9 +86,18 @@ function glideTo(y) {
   target = clamp(y, 0, maxScroll());
   if (!gliding) { gliding = true; current = scrollY; requestAnimationFrame(glide); }
 }
+/* колесо отдаём элементу, только если он сам может прокрутиться в эту сторону */
+function canScrollInside(el, dy) {
+  for (; el && el !== document.body && el !== document.documentElement; el = el.parentElement) {
+    if (el.scrollHeight <= el.clientHeight + 1) continue;
+    if (!/(auto|scroll)/.test(getComputedStyle(el).overflowY)) continue;
+    if (dy < 0 ? el.scrollTop > 0 : el.scrollTop + el.clientHeight < el.scrollHeight - 1) return true;
+  }
+  return false;
+}
 if (motion && finePointer) {
   addEventListener('wheel', e => {
-    if (e.ctrlKey || menu.open || e.target.closest('textarea')) return;
+    if (e.ctrlKey || menu.open || canScrollInside(e.target, e.deltaY)) return;
     if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
     e.preventDefault();
     const step = e.deltaMode === 1 ? e.deltaY * 40 : e.deltaMode === 2 ? e.deltaY * innerHeight : e.deltaY;
@@ -112,7 +121,7 @@ document.addEventListener('click', e => {
 
 /* ── прокрутка: прогресс, шапка на светлом, параллакс ── */
 let barY = scrollY;
-const bar = $('#bar'), foot = $('.foot');
+const bar = $('#bar'), foot = $('.foot'), footMark = $('.foot-mark');
 const lights = $$('[data-light]');
 const parallax = $$('[data-speed]');
 let queued = false;
@@ -133,7 +142,7 @@ function update() {
     el.style.setProperty('--py', (k * parseFloat(el.dataset.speed) * -100).toFixed(1) + 'px');
   }
   const fr = foot.getBoundingClientRect();
-  if (fr.top < vh) foot.style.setProperty('--fy', ((1 - clamp((vh - fr.top) / fr.height)) * 90).toFixed(1) + 'px');
+  if (fr.top < vh) footMark.style.setProperty('--fy', ((1 - clamp((vh - fr.top) / fr.height)) * 90).toFixed(1) + 'px');
 }
 addEventListener('scroll', schedule, {passive: true});
 let resizeTimer;

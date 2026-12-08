@@ -149,9 +149,18 @@ function glideTo(y) {
   target = clamp(y, 0, maxScroll());
   if (!gliding) { gliding = true; current = scrollY; requestAnimationFrame(glide); }
 }
+/* колесо отдаём элементу, только если он сам может прокрутиться в эту сторону */
+function canScrollInside(el, dy) {
+  for (; el && el !== document.body && el !== document.documentElement; el = el.parentElement) {
+    if (el.scrollHeight <= el.clientHeight + 1) continue;
+    if (!/(auto|scroll)/.test(getComputedStyle(el).overflowY)) continue;
+    if (dy < 0 ? el.scrollTop > 0 : el.scrollTop + el.clientHeight < el.scrollHeight - 1) return true;
+  }
+  return false;
+}
 if (motion && finePointer) {
   addEventListener('wheel', e => {
-    if (e.ctrlKey || menu.open || e.target.closest('textarea')) return;
+    if (e.ctrlKey || menu.open || canScrollInside(e.target, e.deltaY)) return;
     if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
     e.preventDefault();
     const step = e.deltaMode === 1 ? e.deltaY * 40 : e.deltaMode === 2 ? e.deltaY * innerHeight : e.deltaY;
@@ -201,7 +210,7 @@ menu.addEventListener('close', () => { menu.classList.remove('is-on'); menuBtn.s
 /* ── элементы сцен ────────────────────────────────── */
 const bar = $('#bar');
 const hero = $('.hero'), path = $('.path'), hello = $('.hello'), works = $('.works'), process = $('.process'), formats = $('.formats');
-const contact = $('.contact'), foot = $('.foot'), contactFrame = $('.contact-frame'), contactGuide = $('.contact-guide');
+const contact = $('.contact'), foot = $('.foot'), footMark = $('.foot-mark'), contactFrame = $('.contact-frame'), contactGuide = $('.contact-guide');
 const lightSections = [works, process, formats];
 const words = $$('.pw').map(w => ({el: w, ch: $$('.ch', w)}));
 const pathCount = $('.path-count b');
@@ -410,7 +419,7 @@ function update() {
   }
 
   r = foot.getBoundingClientRect();
-  if (near(r)) foot.style.setProperty('--fy', ((1 - clamp((vh - r.top) / r.height)) * 90).toFixed(1) + 'px');
+  if (near(r)) footMark.style.setProperty('--fy', ((1 - clamp((vh - r.top) / r.height)) * 90).toFixed(1) + 'px');
 }
 addEventListener('scroll', schedule, {passive: true});
 let resizeTimer;
