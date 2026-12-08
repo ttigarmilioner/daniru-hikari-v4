@@ -33,11 +33,11 @@
 
 <header class="bar" id="bar">
   <a class="bar-logo" href="#top" aria-label="Daniru Hikari, в начало"><img src="assets/dh-icon-84.webp" width="42" height="42" alt=""></a>
-  <span class="bar-name" aria-hidden="true">Daniru Hikari<sup>©</sup></span>
+  <span class="bar-name" aria-hidden="true">Daniru <span class="lit">Hikari</span><sup>©</sup></span>
   <nav class="bar-nav" aria-label="Разделы">
-    <a class="pill" href="#works">Работы</a>
+    <a class="pill" href="works.html">Работы</a>
     <a class="pill" href="#process">Как работаю</a>
-    <a class="pill" href="#formats">Цены</a>
+    <a class="pill" href="prices.html">Цены</a>
     <a class="pill pill--accent" href="#contact" data-contact>Обсудить проект</a>
   </nav>
   <button class="bar-menu" type="button" aria-label="Открыть меню" aria-controls="menu" aria-expanded="false"><span></span><span></span></button>
@@ -47,9 +47,9 @@
 
 <dialog class="menu" id="menu" aria-label="Меню">
   <nav aria-label="Разделы сайта">
-    <a href="#works"><small class="mono">01</small>Работы</a>
+    <a href="works.html"><small class="mono">01</small>Работы</a>
     <a href="#process"><small class="mono">02</small>Как работаю</a>
-    <a href="#formats"><small class="mono">03</small>Форматы и цены</a>
+    <a href="prices.html"><small class="mono">03</small>Форматы и цены</a>
     <a href="#reviews"><small class="mono">04</small>Отзывы</a>
     <a href="#faq"><small class="mono">05</small>Вопросы</a>
     <a href="#contact" data-contact><small class="mono">06</small>Обсудить проект</a>
@@ -103,6 +103,7 @@
   <div class="pin">
     <img class="path-sun" src="assets/scarlet-sun-800.webp" width="800" height="800" alt="" aria-hidden="true" loading="lazy">
     <svg class="path-stroke" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs><filter id="dry" x="-5%" y="-20%" width="110%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".035 .9" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="9"/></filter></defs>
       <g class="brush">
         <path class="b0" pathLength="1" d="M-40 640 C 260 470, 470 760, 790 560 S 1290 300, 1660 420"/>
         <path class="b1" pathLength="1" d="M-40 628 C 262 458, 474 746, 792 548 S 1292 290, 1660 408"/>
@@ -160,43 +161,43 @@
     </div>
     <div class="works-rail">
       <ol class="works-track">
-        <li><a class="work" href="https://ttigarmilioner.github.io/daniru-hikari-v1/works/caraush.html" data-cursor="Открыть">
+        <li><a class="work" href="works/caraush.html" data-cursor="Открыть">
           <span class="work-pic"><img src="assets/cases/caraush-paired-800.webp" srcset="assets/cases/caraush-paired-800.webp 800w, assets/cases/caraush-paired.webp 1536w" sizes="(max-width: 1023px) 84vw, 40vw" width="800" height="533" alt="Caraush Atelier на ноутбуке и телефоне" loading="lazy"></span>
           <span class="work-row"><span class="work-num mono">01</span><span class="work-title">Caraush Atelier</span></span>
           <span class="work-meta mono">Лендинг · корпусная мебель · 2026</span></a></li>
-        <li><a class="work" href="https://ttigarmilioner.github.io/daniru-hikari-v1/works/kardan.html" data-cursor="Открыть">
+        <li><a class="work" href="works/kardan.html" data-cursor="Открыть">
           <span class="work-pic"><img src="assets/cases/kardan-paired-800.webp" srcset="assets/cases/kardan-paired-800.webp 800w, assets/cases/kardan-paired.webp 1536w" sizes="(max-width: 1023px) 84vw, 40vw" width="800" height="533" alt="Магазин ОМК на ноутбуке и телефоне" loading="lazy"></span>
           <span class="work-row"><span class="work-num mono">02</span><span class="work-title">ОМК</span></span>
           <span class="work-meta mono">Интернет-магазин · карданные валы · 2026</span></a></li>
-        <li><a class="work" href="https://ttigarmilioner.github.io/daniru-hikari-v1/works/label.html" data-cursor="Открыть">
+        <li><a class="work" href="works/label.html" data-cursor="Открыть">
           <span class="work-pic"><img src="assets/cases/label-paired-800.webp" srcset="assets/cases/label-paired-800.webp 800w, assets/cases/label-paired.webp 1536w" sizes="(max-width: 1023px) 84vw, 40vw" width="800" height="533" alt="Сайт Label Sticker на ноутбуке и телефоне" loading="lazy"></span>
           <span class="work-row"><span class="work-num mono">03</span><span class="work-title">Label Sticker</span></span>
           <span class="work-meta mono">Сайт компании · термоэтикетки · 2026</span></a></li>
-        <li><a class="work" href="https://ttigarmilioner.github.io/daniru-hikari-v1/works/burelom.html" data-cursor="Открыть">
+        <li><a class="work" href="works/burelom.html" data-cursor="Открыть">
           <span class="work-pic"><img src="assets/cases/burelom-paired-800.webp" srcset="assets/cases/burelom-paired-800.webp 800w, assets/cases/burelom-paired.webp 1536w" sizes="(max-width: 1023px) 84vw, 40vw" width="800" height="533" alt="Лендинг Бурелом на ноутбуке и телефоне" loading="lazy"></span>
           <span class="work-row"><span class="work-num mono">04</span><span class="work-title">Бурелом</span></span>
           <span class="work-meta mono">Лендинг · алмазное бурение · 2026</span></a></li>
-        <li><a class="work" href="https://ttigarmilioner.github.io/daniru-hikari-v1/works/pharmalord.html" data-cursor="Открыть">
+        <li><a class="work" href="works/pharmalord.html" data-cursor="Открыть">
           <span class="work-pic"><img src="assets/cases/pharmalord-paired-800.webp" srcset="assets/cases/pharmalord-paired-800.webp 800w, assets/cases/pharmalord-paired.webp 1536w" sizes="(max-width: 1023px) 84vw, 40vw" width="800" height="533" alt="B2B-магазин Фарма Лорд на ноутбуке и телефоне" loading="lazy"></span>
           <span class="work-row"><span class="work-num mono">05</span><span class="work-title">Фарма Лорд</span></span>
           <span class="work-meta mono">B2B-магазин · медрасходники · 2026</span></a></li>
-        <li><a class="work" href="https://ttigarmilioner.github.io/daniru-hikari-v1/works/verde.html" data-cursor="Открыть">
+        <li><a class="work" href="works/verde.html" data-cursor="Открыть">
           <span class="work-pic"><img src="assets/cases/verde-paired-800.webp" srcset="assets/cases/verde-paired-800.webp 800w, assets/cases/verde-paired.webp 1536w" sizes="(max-width: 1023px) 84vw, 40vw" width="800" height="533" alt="Сайт Verde на ноутбуке и телефоне" loading="lazy"></span>
           <span class="work-row"><span class="work-num mono">06</span><span class="work-title">Verde</span></span>
           <span class="work-meta mono">Редизайн · остекление · 2026</span></a></li>
-        <li><a class="work" href="https://ttigarmilioner.github.io/daniru-hikari-v1/works/uuprof.html" data-cursor="Открыть">
+        <li><a class="work" href="works/uuprof.html" data-cursor="Открыть">
           <span class="work-pic"><img src="assets/cases/uuprof-paired-800.webp" srcset="assets/cases/uuprof-paired-800.webp 800w, assets/cases/uuprof-paired.webp 1536w" sizes="(max-width: 1023px) 84vw, 40vw" width="800" height="533" alt="Сайт СтройКапитал на ноутбуке и телефоне" loading="lazy"></span>
           <span class="work-row"><span class="work-num mono">07</span><span class="work-title">СтройКапитал</span></span>
           <span class="work-meta mono">Доработка · дома из бруса · 2026</span></a></li>
-        <li><a class="work" href="https://ttigarmilioner.github.io/daniru-hikari-v1/works/art.html" data-cursor="Открыть">
+        <li><a class="work" href="works/art.html" data-cursor="Открыть">
           <span class="work-pic"><img src="assets/paired-exhibition-800.webp" srcset="assets/paired-exhibition-800.webp 800w, assets/paired-exhibition-1536.webp 1536w" sizes="(max-width: 1023px) 84vw, 40vw" width="800" height="533" alt="Концепт сайта выставки на ноутбуке и телефоне" loading="lazy"></span>
           <span class="work-row"><span class="work-num mono">08</span><span class="work-title">Искусство будущего</span></span>
           <span class="work-meta mono">Концепт · выставка · 2026</span></a></li>
-        <li><a class="work" href="https://ttigarmilioner.github.io/daniru-hikari-v1/works/conf.html" data-cursor="Открыть">
+        <li><a class="work" href="works/conf.html" data-cursor="Открыть">
           <span class="work-pic"><img src="assets/paired-conference-800.webp" srcset="assets/paired-conference-800.webp 800w, assets/paired-conference-1536.webp 1536w" sizes="(max-width: 1023px) 84vw, 40vw" width="800" height="533" alt="Концепт лендинга конференции на ноутбуке и телефоне" loading="lazy"></span>
           <span class="work-row"><span class="work-num mono">09</span><span class="work-title">Дизайн. Технологии. Будущее.</span></span>
           <span class="work-meta mono">Концепт · конференция · 2026</span></a></li>
-        <li class="work-end"><a class="all-cases" href="https://ttigarmilioner.github.io/daniru-hikari-v1/works.html" data-cursor="Все">
+        <li class="work-end"><a class="all-cases" href="works.html" data-cursor="Все">
           <span>Все кейсы</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
       </ol>
     </div>
@@ -233,13 +234,13 @@
   <div class="wrap">
     <div class="formats-head">
       <h2 class="h-big" id="formats-title" data-split-letters>Форматы</h2>
-      <p class="formats-lead">Что вы запускаете? Цены стартовые: точную назову до&nbsp;начала работы, после разговора о&nbsp;задаче.</p>
+      <p class="formats-lead">Что вы запускаете? Цены стартовые: точную назову до&nbsp;начала работы, после разговора о&nbsp;задаче. <a class="link-more" href="prices.html">Подробнее о&nbsp;ценах и&nbsp;оплате</a></p>
     </div>
     <ol class="fstack">
       <li class="fcard" style="--k:0">
         <div class="fcard-pic"><img src="assets/author-landing-625.webp" width="625" height="625" alt="" loading="lazy"></div>
         <div class="fcard-body">
-          <p class="fcard-top mono"><span>01 · Лендинг</span><span class="fcard-n" aria-hidden="true">01</span></p>
+          <p class="fcard-top mono"><span>Лендинг</span><span class="fcard-n" aria-hidden="true">01</span></p>
           <h3>Одна страница&nbsp;— <em>одно предложение.</em></h3>
           <p class="fcard-text">Для услуги, события или продукта. Страница ведёт посетителя от&nbsp;первого экрана к&nbsp;заявке и&nbsp;не&nbsp;отвлекает лишним.</p>
           <ul><li>Структура и тексты по вашей информации</li><li>Дизайн под ваш бизнес</li><li>Вёрстка для телефона и компьютера</li><li>Форма заявки, домен и Метрика</li></ul>
@@ -249,7 +250,7 @@
       <li class="fcard" style="--k:1">
         <div class="fcard-pic"><img src="assets/author-company-625.webp" width="625" height="625" alt="" loading="lazy"></div>
         <div class="fcard-body">
-          <p class="fcard-top mono"><span>02 · Сайт компании</span><span class="fcard-n" aria-hidden="true">02</span></p>
+          <p class="fcard-top mono"><span>Сайт компании</span><span class="fcard-n" aria-hidden="true">02</span></p>
           <h3>Несколько страниц&nbsp;— <em>вся компания.</em></h3>
           <p class="fcard-text">Для бизнеса, которому одной страницы мало: услуги, проекты, блог, контакты. Каждому направлению&nbsp;— своё место.</p>
           <ul><li>Структура разделов и страниц</li><li>Каталог услуг или проектов</li><li>Квиз для сбора заявок по желанию</li><li>Админка: тексты и фото меняете сами</li></ul>
@@ -259,7 +260,7 @@
       <li class="fcard" style="--k:2">
         <div class="fcard-pic"><img src="assets/author-store-625.webp" width="625" height="625" alt="" loading="lazy"></div>
         <div class="fcard-body">
-          <p class="fcard-top mono"><span>03 · Магазин</span><span class="fcard-n" aria-hidden="true">03</span></p>
+          <p class="fcard-top mono"><span>Магазин</span><span class="fcard-n" aria-hidden="true">03</span></p>
           <h3>Каталог, корзина&nbsp;— <em>и&nbsp;заказ.</em></h3>
           <p class="fcard-text">Интернет-магазин на&nbsp;WordPress и&nbsp;WooCommerce: от&nbsp;нескольких десятков товаров до&nbsp;оптового каталога с&nbsp;прайсом.</p>
           <ul><li>Каталог с фильтрами и карточками</li><li>Загрузка товаров из таблицы</li><li>Корзина, оплата и доставка</li><li>Заказ по счёту для оптовых клиентов</li></ul>
@@ -269,7 +270,7 @@
       <li class="fcard" style="--k:3">
         <div class="fcard-pic"><img src="assets/author-profile-625.webp" width="625" height="625" alt="" loading="lazy"></div>
         <div class="fcard-body">
-          <p class="fcard-top mono"><span>04 · Визитка</span><span class="fcard-n" aria-hidden="true">04</span></p>
+          <p class="fcard-top mono"><span>Визитка</span><span class="fcard-n" aria-hidden="true">04</span></p>
           <h3>Коротко о&nbsp;вас&nbsp;— <em>и&nbsp;как связаться.</em></h3>
           <p class="fcard-text">Небольшой сайт специалиста или студии: кто вы, что делаете, примеры работ и&nbsp;удобные контакты.</p>
           <ul><li>От одной до трёх страниц</li><li>Портфолио или список услуг</li><li>Контакты и мессенджеры</li><li>Передача всех доступов</li></ul>
@@ -279,7 +280,7 @@
       <li class="fcard" style="--k:4">
         <div class="fcard-pic"><img src="assets/conversation-625.webp" width="625" height="625" alt="" loading="lazy"></div>
         <div class="fcard-body">
-          <p class="fcard-top mono"><span>05 · Доработка</span><span class="fcard-n" aria-hidden="true">05</span></p>
+          <p class="fcard-top mono"><span>Доработка</span><span class="fcard-n" aria-hidden="true">05</span></p>
           <h3>Сайт уже есть&nbsp;— <em>сделаю лучше.</em></h3>
           <p class="fcard-text">Берусь за действующие сайты на&nbsp;WordPress, Tilda и&nbsp;1С-Битрикс: от&nbsp;мелких правок до&nbsp;редизайна.</p>
           <ul><li>Правки текстов, цен и блоков</li><li>Вёрстка на телефонах</li><li>Починка форм заявок</li><li>Перенос, SSL, ускорение</li></ul>
@@ -388,7 +389,7 @@
       <li><a href="https://www.avito.ru/8216974468" target="_blank" rel="noopener"><img src="assets/brands/avito.png" width="24" height="24" alt="" loading="lazy">Авито<span class="mono">профиль</span></a></li>
     </ul>
   </div>
-  <div class="foot-mark" aria-hidden="true"><span data-fit data-rise>Daniru Hikari</span></div>
+  <div class="foot-mark" aria-hidden="true"><span data-fit data-rise>Daniru <span class="lit">Hikari</span></span></div>
   <div class="wrap foot-bottom mono"><span>© 2026 Daniru Hikari</span><span>Шрифты Manrope и Literata · OFL</span><a href="#top">Наверх ↑</a></div>
 </footer>
 

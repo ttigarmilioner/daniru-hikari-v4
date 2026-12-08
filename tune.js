@@ -36,9 +36,10 @@ function splitDeep(el) {          /* для реплик: сохраняет <ma
   walk(el);
   return out;
 }
-function splitOwnText(el, start = 0) {   /* делит только свой текст, вложенные теги (<sup>) не трогает */
+function splitOwnText(el, start = 0) {   /* делит текст на буквы, заходит во вложенные <span>, <sup> не трогает */
   let i = start;
   for (const node of [...el.childNodes]) {
+    if (node.nodeType === 1 && node.tagName !== 'SUP') { i = splitOwnText(node, i); continue; }
     if (node.nodeType !== 3) continue;
     const frag = document.createDocumentFragment();
     for (const c of node.textContent) { const s = document.createElement('span'); s.className = 'ch'; s.textContent = c === ' ' ? ' ' : c; s.style.setProperty('--i', i++); frag.append(s); }
@@ -49,6 +50,8 @@ function splitOwnText(el, start = 0) {   /* делит только свой т�
 $$('[data-split-letters]').forEach(splitLetters);
 const markL = $('.mark-l'), markR = $('.mark-r');
 splitOwnText(markR, splitOwnText(markL));
+$$('.ch', markL).forEach((c, i, all) => c.style.setProperty('--k', all.length - 1 - i));   /* от центра к краю */
+$$('.ch', markR).forEach((c, i) => c.style.setProperty('--k', i));
 $$('[data-rise]').forEach(el => splitOwnText(el));
 
 /* ── вордмарк по ширине экрана ────────────────────── */
@@ -75,6 +78,7 @@ function reveal() {
   root.style.setProperty('--d', '.05s');
   root.classList.add('ready');
   root.classList.remove('intro');
+  setTimeout(() => root.classList.add('settled'), 2800);
 }
 if (motion && !location.hash) {
   root.classList.add('intro');
@@ -228,6 +232,7 @@ function measure() {
 let queued = false;
 function schedule() { if (!queued) { queued = true; requestAnimationFrame(update); } }
 const near = r => r.bottom > -100 && r.top < innerHeight + 100;
+let barY = scrollY;
 let lastWord = -1, lastLine = -1, lastStep = -1, lastCard = -1, lastY = scrollY, vel = 0;
 
 function update() {
@@ -238,16 +243,18 @@ function update() {
   pct.textContent = Math.round(p * 100);
   root.classList.toggle('is-scrolled', y > vh * .6);
   bar.classList.toggle('on-light', lightSections.some(s => { const r = s.getBoundingClientRect(); return r.top <= 42 && r.bottom > 42; }));
+  /* шапка уезжает при прокрутке вниз и возвращается, стоит чуть потянуть вверх */
+  const dy = y - barY;
+  if (Math.abs(dy) > 6) { bar.classList.toggle('is-hidden', dy > 0 && y > vh * .9 && !root.classList.contains('menu-open')); barY = y; }
 
   if (!motion) return;
 
   /* первый экран: вордмарк, персонаж и гора едут с разной скоростью */
   if (y < vh * 1.2) {
-    hero.style.setProperty('--my', (y * .32).toFixed(1) + 'px');
     hero.style.setProperty('--gy', (y * .12).toFixed(1) + 'px');
     hero.style.setProperty('--gs', (1 + y / vh * .05).toFixed(4));
     hero.style.setProperty('--ay', (y * .45).toFixed(1) + 'px');
-    hero.style.setProperty('--part', (y * .38).toFixed(1) + 'px');
+    hero.style.setProperty('--sink', clamp(y / (vh * .8)).toFixed(4));
   }
 
   /* «Замысел → Чертёж → Сайт» */
@@ -255,7 +262,7 @@ function update() {
   if (near(r)) {
     const pp = clamp((vh - r.top) / r.height);
     words.forEach((w, i) => {
-      const local = pp * 3.15 - i * 1.02 - .1, n = w.ch.length, last = i === words.length - 1;
+      const local = pp * 3.15 - i * .88 - .1, n = w.ch.length, last = i === words.length - 1;   /* следующее слово проявляется, пока гаснет текущее */
       w.ch.forEach((c, j) => {
         const a = clamp((local - j / n * .3) / .28);
         const b = last ? 0 : clamp((local - .74 - j / n * .14) / .16);
@@ -264,7 +271,7 @@ function update() {
         c.style.setProperty('--b', ((1 - o) * 22).toFixed(1));
       });
     });
-    const wi = Math.min(2, Math.max(0, Math.floor(pp * 3.15 - .1)));
+    const wi = Math.min(2, Math.max(0, Math.floor((pp * 3.15 - .1 - .45) / .88 + 1)));
     if (wi !== lastWord) { lastWord = wi; pathCount.textContent = '0' + (wi + 1); jp.forEach((j, k) => j.classList.toggle('is-on', k === wi)); }
     const sweep = clamp((pp - .08) / .82);
     bristles.forEach((b, k) => { b.style.strokeDashoffset = (1 - clamp((sweep - lags[k]) / (1 - lags[k]))).toFixed(4); });
@@ -320,7 +327,7 @@ function update() {
     r = formats.getBoundingClientRect();
     if (near(r)) {
       const tops = fcards.map(c => c.getBoundingClientRect().top), h = fcards[0].offsetHeight;
-      const stuck = fcards.map((c, i) => clamp(1 - (tops[i] - (108 + i * 14)) / h));
+      const stuck = fcards.map((c, i) => clamp(1 - (tops[i] - (100 + i * 54)) / h));
       fcards.forEach((c, i) => {
         let depth = 0;
         for (let j = i + 1; j < fcards.length; j++) depth += stuck[j];
@@ -480,6 +487,11 @@ if (form) {
   name.value = draft.name || ''; phone.value = draft.phone || ''; tg.value = draft.tg || ''; task.value = draft.task || '';
   if (draft.kind) { const radio = $$('input[name="kind"]', form).find(r => r.value === draft.kind); if (radio) radio.checked = true; }
   if (draft.ref) setReference(draft.ref);
+  /* пришли со страницы цен или кейса: формат и кейс уже выбраны */
+  const params = new URLSearchParams(location.search);
+  if (params.get('kind')) { const radio = $('input[name="kind"]', form).find(r => r.value === params.get('kind')); if (radio) radio.checked = true; }
+  if (params.get('ref')) setReference(params.get('ref'));
+  if (params.has('kind') || params.has('ref')) { save(); history.replaceState(null, '', location.pathname + location.hash); }
 
   const contacts = () => [phone.value.trim() && 'тел. ' + phone.value.trim(), tgName(tg.value) && 'Telegram @' + tgName(tg.value)].filter(Boolean);
   const message = () => ['Здравствуйте! Хочу обсудить сайт.', 'Имя: ' + name.value.trim(),
