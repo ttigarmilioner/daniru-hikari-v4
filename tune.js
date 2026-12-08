@@ -183,7 +183,7 @@ menuBtn.addEventListener('click', () => { menu.showModal(); menuBtn.setAttribute
 menu.addEventListener('close', () => menuBtn.setAttribute('aria-expanded', 'false'));
 
 /* ── элементы сцен ────────────────────────────────── */
-const bar = $('#bar'), progress = $('.progress'), pct = $('.bar-pct b');
+const bar = $('#bar');
 const hero = $('.hero'), path = $('.path'), hello = $('.hello'), works = $('.works'), process = $('.process'), formats = $('.formats');
 const contact = $('.contact'), foot = $('.foot');
 const lightSections = [works, process, formats];
@@ -268,9 +268,6 @@ let lastWord = -1, lastLine = -1, lastStep = -1, lastCard = -1, lastY = scrollY,
 function update() {
   queued = false;
   const y = scrollY, vh = innerHeight, vw = innerWidth;
-  const p = clamp(y / Math.max(1, maxScroll()));
-  progress.style.setProperty('--p', p.toFixed(4));
-  pct.textContent = Math.round(p * 100);
   root.classList.toggle('is-scrolled', y > vh * .6);
   bar.classList.toggle('on-light', lightSections.some(s => { const r = s.getBoundingClientRect(); return r.top <= 42 && r.bottom > 42; }));
   /* шапка уезжает при прокрутке вниз и возвращается, стоит чуть потянуть вверх */

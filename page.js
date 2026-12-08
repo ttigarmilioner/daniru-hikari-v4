@@ -96,7 +96,7 @@ document.addEventListener('click', e => {
 
 /* ── прокрутка: прогресс, шапка на светлом, параллакс ── */
 let barY = scrollY;
-const bar = $('#bar'), progress = $('.progress'), pct = $('.bar-pct b'), foot = $('.foot');
+const bar = $('#bar'), foot = $('.foot');
 const lights = $$('[data-light]');
 const parallax = $$('[data-speed]');
 let queued = false;
@@ -104,9 +104,6 @@ function schedule() { if (!queued) { queued = true; requestAnimationFrame(update
 function update() {
   queued = false;
   const y = scrollY, vh = innerHeight;
-  const p = clamp(y / Math.max(1, maxScroll()));
-  progress.style.setProperty('--p', p.toFixed(4));
-  if (pct) pct.textContent = Math.round(p * 100);
   root.classList.toggle('is-scrolled', y > 80);
   bar.classList.toggle('on-light', lights.some(s => { const r = s.getBoundingClientRect(); return r.top <= 42 && r.bottom > 42; }));
   /* шапка уезжает при прокрутке вниз и возвращается, стоит чуть потянуть вверх */
