@@ -64,9 +64,9 @@ em{font-family:var(--serif);font-style:italic;font-weight:500;letter-spacing:-.0
 
 /* ── прелоадер ────────────────────────────────────── */
 .loader{display:none}
-@property --r{syntax:"<length>";inherits:false;initial-value:0px}
-.js .loader{position:fixed;inset:0;z-index:300;display:grid;place-items:center;background:var(--ink);--r:0px;-webkit-mask:radial-gradient(circle at var(--sx,50%) var(--sy,50%),transparent var(--r),#000 calc(var(--r) + 1px));mask:radial-gradient(circle at var(--sx,50%) var(--sy,50%),transparent var(--r),#000 calc(var(--r) + 1px));transition:--r 1.3s cubic-bezier(.7,0,.2,1)}
-.js .loader.is-open{--r:160vmax}
+@property --iris{syntax:"<length>";inherits:false;initial-value:0px}
+.js .loader{position:fixed;inset:0;z-index:300;display:grid;place-items:center;background:var(--ink);--iris:0px;-webkit-mask:radial-gradient(circle at var(--sx,50%) var(--sy,50%),transparent var(--iris),#000 calc(var(--iris) + 1px));mask:radial-gradient(circle at var(--sx,50%) var(--sy,50%),transparent var(--iris),#000 calc(var(--iris) + 1px));transition:--iris 1.3s cubic-bezier(.7,0,.2,1)}
+.js .loader.is-open{--iris:160vmax}
 .loader-word{position:absolute;left:0;right:0;top:calc(50% + min(15vmin,110px) + 34px);text-align:center;color:var(--muted);opacity:0;animation:fade-up .7s var(--ease) .9s forwards}
 .loader-word b{color:var(--accent-text);font-weight:500;margin-right:.6em}
 .loader-line{position:absolute;left:var(--gutter);right:var(--gutter);bottom:62px;height:1px;background:rgb(255 255 255 / .1)}
