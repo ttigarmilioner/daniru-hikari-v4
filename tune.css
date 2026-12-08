@@ -226,7 +226,7 @@ html:not(.motion) .hello-pano img{transform:none}
 html:not(.motion) .hello-foot{display:none}
 .hello-lines{display:grid}
 .hl{grid-area:1/1;font:500 clamp(1.35rem,.9rem + 1.5vw,2.25rem)/1.22 var(--ui);letter-spacing:-.025em;color:var(--fg)}
-.hl mark{background:rgb(200 50 31 / .28);color:#fff;padding:0 .1em;border-radius:6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.hl mark{background:rgb(200 50 31 / .28);color:#fff;padding:0 .18em;border-radius:6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .js.motion .hl{visibility:hidden}
 .js.motion .hl.is-on{visibility:visible}
 .hl .ch{display:inline}
