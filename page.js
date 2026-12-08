@@ -246,8 +246,8 @@ document.querySelectorAll('details[name="faq"]').forEach(d => d.addEventListener
   const m = document.getElementById('menu');
   if (m && matchMedia('(hover: hover) and (pointer: fine)').matches) {
     const up = (document.querySelector('link[rel="stylesheet"][href*="tune.css"]')?.getAttribute('href') || '').startsWith('../') ? '../' : '';
-    const pics = [[/works\.html/, 'cases/caraush-paired-800.webp'], [/#process/, 'conversation-625.webp'], [/prices\.html/, 'author-store-625.webp'],
-      [/#reviews/, 'author-profile-625.webp'], [/#faq/, 'evening-engraving-800.webp'], [/#contact/, 'cranes-960.webp'], [/index\.html$/, 'fuji-900.webp']];
+    const pics = [[/works\.html/, 'menu-works.webp'], [/#process/, 'menu-process.webp'], [/prices\.html/, 'menu-prices.webp'],
+      [/#reviews/, 'menu-reviews.webp'], [/#faq/, 'menu-faq.webp'], [/#contact/, 'menu-contact.webp'], [/index\.html$/, 'fuji-900.webp']];
     const box = document.createElement('div');
     box.className = 'menu-peek'; box.setAttribute('aria-hidden', 'true');
     m.append(box);
