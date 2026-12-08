@@ -89,7 +89,8 @@
 
   <img class="hero-guide" src="assets/guide.webp" width="887" height="1774" alt="" aria-hidden="true">
 
-  <div class="mark" aria-hidden="true"><span class="mark-word" data-fit>Daniru Hikari</span><sup class="mark-c">©</sup></div>
+  <div class="mark" aria-hidden="true"><span class="mark-word mark-l">Daniru</span><span class="mark-word mark-r">Hikari<sup class="mark-c">©</sup></span></div>
+  <span class="hero-pool" aria-hidden="true"></span>
 
   <div class="hero-foot mono">
     <p>Лендинги · сайты компаний<br>интернет-магазины · доработка</p>
@@ -102,8 +103,14 @@
   <div class="pin">
     <img class="path-sun" src="assets/scarlet-sun-800.webp" width="800" height="800" alt="" aria-hidden="true" loading="lazy">
     <svg class="path-stroke" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <path class="s1" pathLength="1" d="M-40 640 C 260 470, 470 760, 790 560 S 1290 300, 1660 420"/>
-      <path class="s2" pathLength="1" d="M-40 662 C 270 500, 480 780, 800 584 S 1300 330, 1660 446"/>
+      <g class="brush">
+        <path class="b0" pathLength="1" d="M-40 640 C 260 470, 470 760, 790 560 S 1290 300, 1660 420"/>
+        <path class="b1" pathLength="1" d="M-40 628 C 262 458, 474 746, 792 548 S 1292 290, 1660 408"/>
+        <path class="b2" pathLength="1" d="M-40 654 C 258 486, 468 774, 788 574 S 1288 314, 1660 434"/>
+        <path class="b3" pathLength="1" d="M-40 618 C 264 450, 478 738, 794 540 S 1296 282, 1660 398"/>
+        <path class="b4" pathLength="1" d="M-40 676 C 270 508, 480 790, 800 596 S 1300 338, 1660 456"/>
+      </g>
+      <g class="drops"></g>
     </svg>
     <h2 class="sr-only" id="path-title">От замысла до готового сайта</h2>
     <p class="path-words" aria-hidden="true">
@@ -111,6 +118,7 @@
       <span class="pw" data-split-letters>Чертёж</span>
       <span class="pw" data-split-letters>Сайт</span>
     </p>
+    <p class="path-jp" aria-hidden="true"><span class="is-on">構想</span><span>設計</span><span>完成</span></p>
     <div class="path-meta mono" aria-hidden="true"><span>От разговора до вашего домена</span><span class="path-count"><b>01</b> / 03</span></div>
   </div>
 </section>
@@ -124,9 +132,10 @@
     </div>
     <div class="hello-dialog">
       <img class="hello-seal hello-seal--l" src="assets/seal-128.webp" width="128" height="111" alt="" aria-hidden="true" loading="lazy">
-      <div class="hello-face"><img src="assets/conversation-625.webp" width="625" height="625" alt="Данил — Daniru Hikari" loading="lazy"><span class="mono">Daniru Hikari</span></div>
+      <div class="hello-face"><img src="assets/conversation-625.webp" width="625" height="625" alt="Данил — Daniru Hikari" loading="lazy"></div>
       <div class="hello-text">
         <h2 class="sr-only" id="hello-title">Знакомство</h2>
+        <p class="hello-name mono" aria-hidden="true"><b>Данил</b>Daniru Hikari · веб-мастер</p>
         <div class="hello-lines">
           <p class="hl">А,&nbsp;вот и&nbsp;вы. Я&nbsp;<mark>Данил</mark>&nbsp;— делаю сайты под именем Daniru&nbsp;Hikari.</p>
           <p class="hl">Лендинги, сайты компаний, <mark>магазины</mark>. Беру и&nbsp;готовые сайты на&nbsp;доработку.</p>
@@ -134,7 +143,7 @@
           <p class="hl">Оплата <mark>50&nbsp;/&nbsp;50</mark>: половина на&nbsp;старте, половина&nbsp;— когда вы приняли сайт.</p>
           <p class="hl">Листайте дальше&nbsp;— покажу <mark>работы</mark>.</p>
         </div>
-        <ol class="hello-ticks" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li></ol>
+        <div class="hello-foot" aria-hidden="true"><ol class="hello-ticks"><li></li><li></li><li></li><li></li><li></li></ol><span class="hello-next mono">Листайте ↓</span></div>
       </div>
       <a class="hello-skip pill" href="#works">Пропустить</a>
     </div>
@@ -226,51 +235,58 @@
       <h2 class="h-big" id="formats-title" data-split-letters>Форматы</h2>
       <p class="formats-lead">Что вы запускаете? Цены стартовые: точную назову до&nbsp;начала работы, после разговора о&nbsp;задаче.</p>
     </div>
-    <div class="fgrid">
-      <article class="fcard fcard--wide" data-in>
+    <ol class="fstack">
+      <li class="fcard" style="--k:0">
         <div class="fcard-pic"><img src="assets/author-landing-625.webp" width="625" height="625" alt="" loading="lazy"></div>
         <div class="fcard-body">
-          <p class="mono">01 · Лендинг</p>
+          <p class="fcard-top mono"><span>01 · Лендинг</span><span class="fcard-n" aria-hidden="true">01</span></p>
           <h3>Одна страница&nbsp;— <em>одно предложение.</em></h3>
-          <p>Для услуги, события или продукта. Страница ведёт посетителя от&nbsp;первого экрана к&nbsp;заявке.</p>
+          <p class="fcard-text">Для услуги, события или продукта. Страница ведёт посетителя от&nbsp;первого экрана к&nbsp;заявке и&nbsp;не&nbsp;отвлекает лишним.</p>
           <ul><li>Структура и тексты по вашей информации</li><li>Дизайн под ваш бизнес</li><li>Вёрстка для телефона и компьютера</li><li>Форма заявки, домен и Метрика</li></ul>
           <div class="fcard-foot"><p class="price">от 20 000 ₽<span class="mono">от 5 рабочих дней</span></p><a class="btn btn--dark" href="#contact" data-contact data-kind="Лендинг">Обсудить лендинг<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
         </div>
-      </article>
-      <article class="fcard fcard--tall" data-in>
-        <div class="fcard-pic"><img src="assets/author-store-625.webp" width="625" height="625" alt="" loading="lazy"></div>
-        <div class="fcard-body">
-          <p class="mono">02 · Магазин</p>
-          <h3>Каталог, корзина&nbsp;— <em>и&nbsp;заказ.</em></h3>
-          <ul><li>Каталог с фильтрами</li><li>Загрузка товаров из таблицы</li><li>Корзина, оплата, доставка</li><li>Заказ по счёту для опта</li></ul>
-          <div class="fcard-foot"><p class="price">от 40 000 ₽<span class="mono">от 3 недель</span></p><a class="btn btn--dark" href="#contact" data-contact data-kind="Магазин">Обсудить магазин<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
-        </div>
-      </article>
-      <article class="fcard" data-in>
+      </li>
+      <li class="fcard" style="--k:1">
         <div class="fcard-pic"><img src="assets/author-company-625.webp" width="625" height="625" alt="" loading="lazy"></div>
         <div class="fcard-body">
-          <p class="mono">03 · Сайт компании</p>
+          <p class="fcard-top mono"><span>02 · Сайт компании</span><span class="fcard-n" aria-hidden="true">02</span></p>
           <h3>Несколько страниц&nbsp;— <em>вся компания.</em></h3>
+          <p class="fcard-text">Для бизнеса, которому одной страницы мало: услуги, проекты, блог, контакты. Каждому направлению&nbsp;— своё место.</p>
+          <ul><li>Структура разделов и страниц</li><li>Каталог услуг или проектов</li><li>Квиз для сбора заявок по желанию</li><li>Админка: тексты и фото меняете сами</li></ul>
           <div class="fcard-foot"><p class="price">от 20 000 ₽<span class="mono">от 10 рабочих дней</span></p><a class="btn btn--dark" href="#contact" data-contact data-kind="Сайт компании">Обсудить сайт<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
         </div>
-      </article>
-      <article class="fcard" data-in>
+      </li>
+      <li class="fcard" style="--k:2">
+        <div class="fcard-pic"><img src="assets/author-store-625.webp" width="625" height="625" alt="" loading="lazy"></div>
+        <div class="fcard-body">
+          <p class="fcard-top mono"><span>03 · Магазин</span><span class="fcard-n" aria-hidden="true">03</span></p>
+          <h3>Каталог, корзина&nbsp;— <em>и&nbsp;заказ.</em></h3>
+          <p class="fcard-text">Интернет-магазин на&nbsp;WordPress и&nbsp;WooCommerce: от&nbsp;нескольких десятков товаров до&nbsp;оптового каталога с&nbsp;прайсом.</p>
+          <ul><li>Каталог с фильтрами и карточками</li><li>Загрузка товаров из таблицы</li><li>Корзина, оплата и доставка</li><li>Заказ по счёту для оптовых клиентов</li></ul>
+          <div class="fcard-foot"><p class="price">от 40 000 ₽<span class="mono">от 3 недель</span></p><a class="btn btn--dark" href="#contact" data-contact data-kind="Магазин">Обсудить магазин<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+        </div>
+      </li>
+      <li class="fcard" style="--k:3">
         <div class="fcard-pic"><img src="assets/author-profile-625.webp" width="625" height="625" alt="" loading="lazy"></div>
         <div class="fcard-body">
-          <p class="mono">04 · Визитка</p>
+          <p class="fcard-top mono"><span>04 · Визитка</span><span class="fcard-n" aria-hidden="true">04</span></p>
           <h3>Коротко о&nbsp;вас&nbsp;— <em>и&nbsp;как связаться.</em></h3>
+          <p class="fcard-text">Небольшой сайт специалиста или студии: кто вы, что делаете, примеры работ и&nbsp;удобные контакты.</p>
+          <ul><li>От одной до трёх страниц</li><li>Портфолио или список услуг</li><li>Контакты и мессенджеры</li><li>Передача всех доступов</li></ul>
           <div class="fcard-foot"><p class="price">от 20 000 ₽<span class="mono">от 10 рабочих дней</span></p><a class="btn btn--dark" href="#contact" data-contact data-kind="Сайт-визитка">Обсудить визитку<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
         </div>
-      </article>
-      <article class="fcard" data-in>
+      </li>
+      <li class="fcard" style="--k:4">
         <div class="fcard-pic"><img src="assets/conversation-625.webp" width="625" height="625" alt="" loading="lazy"></div>
         <div class="fcard-body">
-          <p class="mono">05 · Доработка</p>
+          <p class="fcard-top mono"><span>05 · Доработка</span><span class="fcard-n" aria-hidden="true">05</span></p>
           <h3>Сайт уже есть&nbsp;— <em>сделаю лучше.</em></h3>
+          <p class="fcard-text">Берусь за действующие сайты на&nbsp;WordPress, Tilda и&nbsp;1С-Битрикс: от&nbsp;мелких правок до&nbsp;редизайна.</p>
+          <ul><li>Правки текстов, цен и блоков</li><li>Вёрстка на телефонах</li><li>Починка форм заявок</li><li>Перенос, SSL, ускорение</li></ul>
           <div class="fcard-foot"><p class="price">от 7 000 ₽<span class="mono">от 1 рабочего дня</span></p><a class="btn btn--dark" href="#contact" data-contact data-kind="Доработка">Обсудить доработку<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
         </div>
-      </article>
-    </div>
+      </li>
+    </ol>
   </div>
 </section>
 
@@ -372,10 +388,11 @@
       <li><a href="https://www.avito.ru/8216974468" target="_blank" rel="noopener"><img src="assets/brands/avito.png" width="24" height="24" alt="" loading="lazy">Авито<span class="mono">профиль</span></a></li>
     </ul>
   </div>
-  <div class="foot-mark" aria-hidden="true"><span data-fit>Daniru Hikari</span></div>
+  <div class="foot-mark" aria-hidden="true"><span data-fit data-rise>Daniru Hikari</span></div>
   <div class="wrap foot-bottom mono"><span>© 2026 Daniru Hikari</span><span>Шрифты Manrope и Literata · OFL</span><a href="#top">Наверх ↑</a></div>
 </footer>
 
+<div class="grain" aria-hidden="true"></div>
 <div class="cursor" aria-hidden="true"><span></span></div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">

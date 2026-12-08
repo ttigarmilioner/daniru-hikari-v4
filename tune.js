@@ -36,8 +36,20 @@ function splitDeep(el) {          /* для реплик: сохраняет <ma
   walk(el);
   return out;
 }
+function splitOwnText(el, start = 0) {   /* делит только свой текст, вложенные теги (<sup>) не трогает */
+  let i = start;
+  for (const node of [...el.childNodes]) {
+    if (node.nodeType !== 3) continue;
+    const frag = document.createDocumentFragment();
+    for (const c of node.textContent) { const s = document.createElement('span'); s.className = 'ch'; s.textContent = c === ' ' ? ' ' : c; s.style.setProperty('--i', i++); frag.append(s); }
+    node.replaceWith(frag);
+  }
+  return i;
+}
 $$('[data-split-letters]').forEach(splitLetters);
-splitLetters($('.mark-word'));
+const markL = $('.mark-l'), markR = $('.mark-r');
+splitOwnText(markR, splitOwnText(markL));
+$$('[data-rise]').forEach(el => splitOwnText(el));
 
 /* ── вордмарк по ширине экрана ────────────────────── */
 function fit() {
@@ -49,6 +61,12 @@ function fit() {
     const avail = el.parentElement.clientWidth - parseFloat(ps.paddingLeft) - parseFloat(ps.paddingRight) - (sup ? sup.getBoundingClientRect().width + 8 : 0);
     el.style.fontSize = Math.floor(100 * avail / w * 0.995) + 'px';
   }
+  /* имя на первом экране: две половины, каждая ~40% ширины, одним кеглем */
+  const mark = markL.parentElement;
+  markL.style.fontSize = markR.style.fontSize = '100px';
+  const widest = Math.max(markL.getBoundingClientRect().width, markR.getBoundingClientRect().width);
+  const share = innerWidth < 768 ? .5 : innerWidth <= 1180 ? .37 : .4;
+  markL.style.fontSize = markR.style.fontSize = Math.floor(100 * mark.clientWidth * share / widest) + 'px';
 }
 
 /* ── прелоадер: каждое открытие страницы, кроме перехода по якорю ── */
@@ -137,6 +155,20 @@ const contact = $('.contact'), foot = $('.foot');
 const lightSections = [works, process, formats];
 const words = $$('.pw').map(w => ({el: w, ch: $$('.ch', w)}));
 const pathCount = $('.path-count b');
+const bristles = $$('.brush path'), lags = [0, .035, .07, .025, .1];
+const jp = $$('.path-jp span');
+const drops = [];
+(() => {   /* капли туши вдоль главного волоска кисти */
+  const core = bristles[0], g = $('.drops'), len = core.getTotalLength();
+  [[.1, 14, 4], [.21, -18, 6], [.33, 22, 3], [.46, -12, 8], [.55, 26, 4], [.68, -20, 5], [.79, 16, 7], [.9, -24, 3.5]].forEach(([t, off, rad]) => {
+    const a = core.getPointAtLength(len * t), b = core.getPointAtLength(Math.min(len, len * t + 2));
+    const nx = -(b.y - a.y), ny = b.x - a.x, nl = Math.hypot(nx, ny) || 1;
+    const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    c.setAttribute('cx', (a.x + nx / nl * off).toFixed(1)); c.setAttribute('cy', (a.y + ny / nl * off).toFixed(1)); c.setAttribute('r', rad);
+    g.append(c); drops.push({el: c, t});
+  });
+})();
+const fcards = $$('.fcard');
 const lines = $$('.hl').map(l => ({el: l, ch: splitDeep(l)}));
 const ticks = $$('.hello-ticks li');
 const track = $('.works-track'), cards = $$('.work'), worksIdx = $('.works-idx b');
@@ -196,7 +228,7 @@ function measure() {
 let queued = false;
 function schedule() { if (!queued) { queued = true; requestAnimationFrame(update); } }
 const near = r => r.bottom > -100 && r.top < innerHeight + 100;
-let lastWord = -1, lastLine = -1, lastStep = -1, lastCard = -1;
+let lastWord = -1, lastLine = -1, lastStep = -1, lastCard = -1, lastY = scrollY, vel = 0;
 
 function update() {
   queued = false;
@@ -215,6 +247,7 @@ function update() {
     hero.style.setProperty('--gy', (y * .12).toFixed(1) + 'px');
     hero.style.setProperty('--gs', (1 + y / vh * .05).toFixed(4));
     hero.style.setProperty('--ay', (y * .45).toFixed(1) + 'px');
+    hero.style.setProperty('--part', (y * .38).toFixed(1) + 'px');
   }
 
   /* «Замысел → Чертёж → Сайт» */
@@ -232,8 +265,10 @@ function update() {
       });
     });
     const wi = Math.min(2, Math.max(0, Math.floor(pp * 3.15 - .1)));
-    if (wi !== lastWord) { lastWord = wi; pathCount.textContent = '0' + (wi + 1); }
-    path.style.setProperty('--dash', (1 - clamp((pp - .08) / .82)).toFixed(4));
+    if (wi !== lastWord) { lastWord = wi; pathCount.textContent = '0' + (wi + 1); jp.forEach((j, k) => j.classList.toggle('is-on', k === wi)); }
+    const sweep = clamp((pp - .08) / .82);
+    bristles.forEach((b, k) => { b.style.strokeDashoffset = (1 - clamp((sweep - lags[k]) / (1 - lags[k]))).toFixed(4); });
+    drops.forEach(d => d.el.classList.toggle('on', sweep > d.t + .02));
     path.style.setProperty('--sy', ((1 - pp) * vh * .42).toFixed(1) + 'px');
     path.style.setProperty('--ss', (.5 + pp * .5).toFixed(3));
     path.style.setProperty('--so', (.25 + pp * .75).toFixed(3));
@@ -245,6 +280,7 @@ function update() {
     const run = r.height - vh, q = clamp(-r.top / run);
     const t = clamp((vh - r.top) / (vh + run * .22));
     drawPano(t >= 1 ? 1 : Math.round(2 + Math.pow(1 - t, 2) * 64));
+    pano.style.setProperty('--kq', q.toFixed(4));
     const lp = clamp((q - .14) / .8) * lines.length;
     const li = Math.min(lines.length - 1, Math.floor(lp)), local = lp - li;
     if (li !== lastLine) { lines.forEach((l, k) => l.el.classList.toggle('is-on', k === li)); lastLine = li; }
@@ -272,6 +308,25 @@ function update() {
       if (d < bestD) { bestD = d; best = i; }
     });
     if (best !== lastCard) { lastCard = best; worksIdx.textContent = String(best + 1).padStart(2, '0'); }
+    vel += (y - lastY - vel) * .18;
+    const sk = Math.abs(vel) < .05 ? 0 : clamp(vel * -.045, -5, 5);
+    track.style.setProperty('--sk', sk.toFixed(2) + 'deg');
+    if (sk) schedule();
+  }
+  lastY = y;
+
+  /* форматы: карточки ложатся стопкой, нижние уменьшаются и темнеют */
+  if (root.classList.contains('motion-wide')) {
+    r = formats.getBoundingClientRect();
+    if (near(r)) {
+      const tops = fcards.map(c => c.getBoundingClientRect().top), h = fcards[0].offsetHeight;
+      const stuck = fcards.map((c, i) => clamp(1 - (tops[i] - (108 + i * 14)) / h));
+      fcards.forEach((c, i) => {
+        let depth = 0;
+        for (let j = i + 1; j < fcards.length; j++) depth += stuck[j];
+        c.style.setProperty('--fd', depth.toFixed(3));
+      });
+    }
   }
 
   /* процесс: огромное слово меняется по шагам */
@@ -324,7 +379,7 @@ if (!motion) {   /* статичный режим: всё сразу видно 
 const io = new IntersectionObserver(entries => entries.forEach(e => {
   if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
 }), {rootMargin: '0px 0px -12% 0px'});
-$$('.h-big, [data-in]').forEach(el => motion ? io.observe(el) : el.classList.add('is-in'));
+$$('.h-big, [data-in], .foot-mark').forEach(el => motion ? io.observe(el) : el.classList.add('is-in'));
 
 /* ── курсор ───────────────────────────────────────── */
 if (motion && finePointer) {
@@ -332,11 +387,28 @@ if (motion && finePointer) {
   const cur = $('.cursor'), label = $('span', cur);
   let mx = -100, my = -100, cx = -100, cy = -100;
   addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; }, {passive: true});
+  let hx = 0, hy = 0;
   (function loop() {
     cx += (mx - cx) * .2; cy += (my - cy) * .2;
     cur.style.setProperty('--cx', cx.toFixed(1) + 'px'); cur.style.setProperty('--cy', cy.toFixed(1) + 'px');
+    if (scrollY < innerHeight && mx > 0) {   /* первый экран чуть поворачивается за мышью */
+      const tx = (mx / innerWidth - .5) * 2, ty = (my / innerHeight - .5) * 2;
+      if (Math.abs(tx - hx) > .002 || Math.abs(ty - hy) > .002) {
+        hx += (tx - hx) * .06; hy += (ty - hy) * .06;
+        hero.style.setProperty('--mx', hx.toFixed(3)); hero.style.setProperty('--mz', hy.toFixed(3));
+      }
+    }
     requestAnimationFrame(loop);
   })();
+  /* магнитные кнопки: тянутся к курсору, отпускают с пружиной */
+  for (const el of $$('.btn, .pill, .all-cases, .bar-logo')) {
+    el.addEventListener('pointermove', e => {
+      const b = el.getBoundingClientRect();
+      const dx = e.clientX - (b.left + b.width / 2), dy = e.clientY - (b.top + b.height / 2);
+      el.style.translate = (dx * .22).toFixed(1) + 'px ' + (dy * .3).toFixed(1) + 'px';
+    });
+    el.addEventListener('pointerleave', () => { el.style.translate = ''; });
+  }
   document.addEventListener('pointerover', e => {
     const tagged = e.target.closest('[data-cursor]');
     const link = e.target.closest('a, button, summary, label, input, textarea');
