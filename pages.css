@@ -136,7 +136,7 @@ html:not(.has-cursor) .windex-sum,html:not(.has-cursor) .windex-kind{grid-column
 .stack li{padding:8px 12px;border-radius:10px;border:1px solid var(--paper-line);color:var(--paper-ink);font-size:11px}
 .shot{display:grid;gap:14px}
 .shot--fragment{grid-template-columns:minmax(0,8fr) minmax(0,4fr);align-items:end;margin-top:20px}
-.shot-note{font-size:14px;line-height:1.5;color:var(--paper-muted);max-width:36ch;padding-left:14px;border-left:2px solid var(--accent)}
+.shot-note{font-size:14px;line-height:1.5;color:var(--paper-muted);max-width:36ch}
 .shot .frame{background:#d6cec0}
 .shot .frame img{transform:none}
 .case-shots{display:grid;grid-template-columns:minmax(0,9fr) minmax(0,3fr);align-items:start;gap:clamp(16px,2.4vw,36px);padding:clamp(28px,3.4vw,48px) 0;border-top:1px solid var(--paper-line)}
