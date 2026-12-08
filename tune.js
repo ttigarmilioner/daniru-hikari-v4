@@ -201,7 +201,7 @@ menu.addEventListener('close', () => { menu.classList.remove('is-on'); menuBtn.s
 /* ── элементы сцен ────────────────────────────────── */
 const bar = $('#bar');
 const hero = $('.hero'), path = $('.path'), hello = $('.hello'), works = $('.works'), process = $('.process'), formats = $('.formats');
-const contact = $('.contact'), foot = $('.foot');
+const contact = $('.contact'), foot = $('.foot'), contactFrame = $('.contact-frame'), contactGuide = $('.contact-guide');
 const lightSections = [works, process, formats];
 const words = $$('.pw').map(w => ({el: w, ch: $$('.ch', w)}));
 const pathCount = $('.path-count b');
@@ -401,13 +401,12 @@ function update() {
     }
   }
 
-  /* заявка: восьмигранник доворачивается, персонаж выходит */
+  /* заявка: карточка поднимается, персонаж выходит */
   r = contact.getBoundingClientRect();
   if (near(r)) {
     const k = clamp((vh - r.top) / (vh * .9));
-    contact.style.setProperty('--or', ((1 - k) * -14).toFixed(2) + 'deg');
-    contact.style.setProperty('--os', (.88 + k * .12).toFixed(4));
-    contact.style.setProperty('--cx', ((1 - k) * -70).toFixed(1) + 'px');
+    contactFrame.style.setProperty('--fy', ((1 - k) * 60).toFixed(1) + 'px');
+    contactGuide.style.setProperty('--gx', ((1 - k) * -70).toFixed(1) + 'px');
   }
 
   r = foot.getBoundingClientRect();
