@@ -70,7 +70,7 @@ em{font-family:var(--serif);font-style:italic;font-weight:500;letter-spacing:-.0
 .loader-word{position:absolute;left:0;right:0;top:calc(50% + min(15vmin,110px) + 34px);text-align:center;color:var(--muted);opacity:0;animation:fade-up .7s var(--ease) .9s forwards}
 .loader-word b{color:var(--accent-text);font-weight:500;margin-right:.6em}
 .loader-line{position:absolute;left:var(--gutter);right:var(--gutter);bottom:62px;height:1px;background:rgb(255 255 255 / .1)}
-.loader-line i{position:absolute;inset:0;background:var(--accent-hi);transform-origin:0 50%;transform:scaleX(var(--p,0));box-shadow:0 0 12px rgb(224 72 47 / .7)}
+.loader-line i{position:absolute;inset:0;background:var(--accent-hi);transform-origin:0 50%;transform:scaleX(var(--p,0))}
 .loader-name .lit{color:var(--accent-text)}
 .loader-kanji path{transition:stroke .45s var(--ease)}
 .loader-kanji{transition:filter .5s var(--ease),opacity .45s var(--ease),transform .6s var(--ease)}
@@ -82,7 +82,7 @@ em{font-family:var(--serif);font-style:italic;font-weight:500;letter-spacing:-.0
 .loader.is-sun .loader-word{animation:fade-out .35s var(--ease) forwards}
 @keyframes fade-out{from{opacity:1}to{opacity:0}}
 .loader-sun{display:none}
-.js .loader-sun{position:fixed;left:0;top:0;z-index:301;display:block;width:var(--sd,200px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 40% 36%,#ff9070,#e0482f 50%,#a8281a);box-shadow:0 0 70px 14px rgb(224 72 47 / .42);pointer-events:none;opacity:0;transform:translate3d(var(--x,50vw),var(--y,50vh),0) translate(-50%,-50%) scale(var(--s,0));transition:transform .75s var(--ease),opacity .4s var(--ease)}
+.js .loader-sun{position:fixed;left:0;top:0;z-index:301;display:block;width:var(--sd,200px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 40% 36%,#ff9070,#e0482f 50%,#a8281a);pointer-events:none;opacity:0;transform:translate3d(var(--x,50vw),var(--y,50vh),0) translate(-50%,-50%) scale(var(--s,0));transition:transform .75s var(--ease),opacity .4s var(--ease)}
 .js .loader-sun.on{opacity:1}
 .js .loader-sun.fly{transition:transform 1.15s cubic-bezier(.7,0,.2,1),opacity .9s var(--ease) .75s}
 .js .loader-sun.is-gone{display:none}
@@ -122,7 +122,7 @@ em{font-family:var(--serif);font-style:italic;font-weight:500;letter-spacing:-.0
 .menu[open]{display:flex}
 .menu.is-on{clip-path:circle(150vmax at var(--ox,calc(100% - 40px)) var(--oy,40px));transition-duration:.85s}
 .menu::backdrop{background:transparent}
-.menu-sun{position:absolute;z-index:-1;right:-22vmax;bottom:-22vmax;width:62vmax;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 38% 34%,#f0694a,#c8321f 52%,#7d1d12);box-shadow:0 0 120px 30px rgb(200 50 31 / .28);transform:translateY(30%) scale(.7);opacity:0;transition:transform 1.2s var(--ease) .15s,opacity .8s var(--ease) .15s}
+.menu-sun{position:absolute;z-index:-1;right:-22vmax;bottom:-22vmax;width:62vmax;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 38% 34%,#f0694a,#c8321f 52%,#7d1d12);transform:translateY(30%) scale(.7);opacity:0;transition:transform 1.2s var(--ease) .15s,opacity .8s var(--ease) .15s}
 .menu.is-on .menu-sun{transform:none;opacity:.92}
 .menu-kanji{position:absolute;z-index:-1;top:72px;right:calc(var(--gutter) - .06em);font:400 min(46vh,64vw)/1 var(--serif);color:rgb(236 232 225 / .045);pointer-events:none;transform:translateY(8%);transition:transform 1.4s var(--ease)}
 .menu.is-on .menu-kanji{transform:none}
@@ -136,7 +136,7 @@ em{font-family:var(--serif);font-style:italic;font-weight:500;letter-spacing:-.0
 .menu.is-on nav span{transform:none}
 .menu nav a:hover span,.menu nav a:focus-visible span{translate:10px 0;font-style:italic;font-family:var(--serif);letter-spacing:-.02em;color:#fff}
 .menu nav a:active span{color:var(--accent-text)}
-.menu nav a[aria-current] span::after{content:"";display:inline-block;width:.16em;height:.16em;margin-left:.22em;border-radius:50%;background:var(--accent-hi);vertical-align:.7em;box-shadow:0 0 10px rgb(224 72 47 / .8)}
+.menu nav a[aria-current] span::after{content:"";display:inline-block;width:.16em;height:.16em;margin-left:.22em;border-radius:50%;background:var(--accent-hi);vertical-align:.7em}
 .menu-foot{display:flex;flex-wrap:wrap;gap:10px 24px;font-weight:600;opacity:0;transform:translateY(10px);transition:opacity .6s var(--ease) .55s,transform .6s var(--ease) .55s}
 .menu.is-on .menu-foot{opacity:1;transform:none}
 .menu-foot a{padding:8px 0;border-bottom:1px solid rgb(236 232 225 / .3)}
