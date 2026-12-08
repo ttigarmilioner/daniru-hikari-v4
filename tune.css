@@ -82,7 +82,7 @@ em{font-family:var(--serif);font-style:italic;font-weight:500;letter-spacing:-.0
 .loader.is-sun .loader-word{animation:fade-out .35s var(--ease) forwards}
 @keyframes fade-out{from{opacity:1}to{opacity:0}}
 .loader-sun{display:none}
-.js .loader-sun{position:fixed;left:0;top:0;z-index:301;display:block;width:var(--sd,200px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 40% 36%,#ff9070,#e0482f 50%,#a8281a);pointer-events:none;opacity:0;transform:translate3d(var(--x,50vw),var(--y,50vh),0) translate(-50%,-50%) scale(var(--s,0));transition:transform .75s var(--ease),opacity .4s var(--ease)}
+.js .loader-sun{position:fixed;left:0;top:0;z-index:301;display:block;width:var(--sd,200px);aspect-ratio:1;border-radius:50%;background:url(assets/sun-print-512.webp) center/100% 100% no-repeat;filter:drop-shadow(0 0 48px rgb(216 69 43 / .28));pointer-events:none;opacity:0;transform:translate3d(var(--x,50vw),var(--y,50vh),0) translate(-50%,-50%) scale(var(--s,0));transition:transform .75s var(--ease),opacity .4s var(--ease)}
 .js .loader-sun.on{opacity:1}
 .js .loader-sun.fly{transition:transform 1.15s cubic-bezier(.7,0,.2,1),opacity .9s var(--ease) .75s}
 .js .loader-sun.is-gone{display:none}
@@ -177,7 +177,7 @@ html:not(.motion) .menu,html:not(.motion) .menu *{transition:none!important}
 .hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
 
 /* персонаж стоит в центре на алой линии-«струне», имя расходится по краям */
-.hero-guide{position:absolute;z-index:2;left:50%;bottom:calc(var(--floor) - 1.2svh);height:min(72svh,700px);width:auto;max-width:none;transform-origin:50% 100%;transform:translate3d(calc(-50% + var(--mx,0) * 9px),var(--gy,0px),0) scale(var(--gs,1));filter:drop-shadow(0 30px 40px rgb(0 0 0 / .6))}
+.hero-guide{position:absolute;z-index:2;left:46%;bottom:calc(var(--floor) - 1.2svh);height:min(72svh,700px);width:auto;max-width:none;transform-origin:50% 100%;transform:translate3d(calc(-50% + var(--mx,0) * 9px),var(--gy,0px),0) scale(var(--gs,1)) scaleX(-1);filter:drop-shadow(0 30px 40px rgb(0 0 0 / .6))}
 .hero::after{content:"";position:absolute;z-index:-1;left:0;right:0;bottom:0;height:34%;background:linear-gradient(rgb(14 14 15 / 0),var(--ink) 85%);pointer-events:none}
 .hero-pool{position:absolute;z-index:1;left:0;right:0;bottom:0;height:var(--floor);pointer-events:none}
 .hero-pool::before{content:"";position:absolute;left:50%;top:-34px;width:min(40vw,520px);height:68px;translate:-50% 0;background:radial-gradient(closest-side,rgb(0 0 0 / .85),rgb(0 0 0 / .4) 55%,transparent);transform:translate3d(calc(var(--mx,0) * 9px),0,0)}
@@ -443,7 +443,7 @@ html:not(.motion) .hello .pin{padding-bottom:var(--section-y)}
 .contact-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(24px,3vw,48px);align-items:center}
 .contact-art{grid-column:1/span 6;position:relative;display:grid;place-items:center;padding-bottom:4%}
 .octa{width:min(100%,600px);aspect-ratio:1;clip-path:polygon(29.3% 0,70.7% 0,100% 29.3%,100% 70.7%,70.7% 100%,29.3% 100%,0 70.7%,0 29.3%);transform:rotate(var(--or,0deg)) scale(var(--os,1));background:#1b1210}
-.octa img{width:100%;height:100%;object-fit:cover;object-position:70% 50%;transform:rotate(calc(-1 * var(--or,0deg))) scale(1.2)}
+.octa img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;transform:rotate(calc(-1 * var(--or,0deg))) scale(1.2)}
 .contact-guide{position:absolute;left:4%;bottom:0;height:96%;width:auto;max-width:none;filter:drop-shadow(0 24px 30px rgb(0 0 0 / .65));transform:translate3d(var(--cx,0px),0,0)}
 .contact-copy{grid-column:7/-1}
 .contact-lead{color:var(--fg-2);margin:18px 0 30px;max-width:44ch}
@@ -515,7 +515,7 @@ html:not(.motion) .grain{animation:none}
 @media (max-width:1180px){
   .hero-card{display:none}
   .hero-copy{left:var(--gutter);right:auto;top:clamp(120px,17svh,180px);width:min(42vw,440px)}
-  .hero-guide{left:55%;transform:translate3d(calc(-50% + var(--mx,0) * 9px),var(--gy,0px),0) scale(var(--gs,1)) scaleX(-1)}
+  .hero-guide{left:59%;transform:translate3d(calc(-50% + var(--mx,0) * 9px),var(--gy,0px),0) scale(var(--gs,1))}
   .hero-pool::before{left:56%}
 }
 @media (max-width:1023px){
@@ -532,7 +532,7 @@ html:not(.motion) .grain{animation:none}
   .contact-copy{grid-column:1/-1}
 }
 @media (min-width:768px) and (max-width:900px){
-  .hero-guide{left:50%;height:min(64svh,70vw)}
+  .hero-guide{left:58%;height:min(60svh,64vw)}
 }
 @media (max-width:767px){
   body{font-size:16px}
