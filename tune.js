@@ -1,0 +1,463 @@
+/* Daniru Hikari — концепт «Струна». Все сцены завязаны на прокрутку; при «уменьшить движение» страница статична. */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const root = document.documentElement;
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const wideQuery = matchMedia('(min-width: 1024px) and (min-height: 620px)');
+const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const motion = !reduced;
+if (motion) root.classList.add('motion');
+
+/* ── разбивка текста на буквы ─────────────────────── */
+function splitLetters(el) {
+  const text = el.textContent;
+  el.textContent = '';
+  [...text].forEach((c, i) => {
+    const s = document.createElement('span');
+    s.className = 'ch';
+    s.textContent = c === ' ' ? ' ' : c;
+    s.style.setProperty('--i', i);
+    el.append(s);
+  });
+  return $$('.ch', el);
+}
+function splitDeep(el) {          /* для реплик: сохраняет <mark> внутри строки */
+  const out = [];
+  const walk = node => {
+    for (const child of [...node.childNodes]) {
+      if (child.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        for (const c of child.textContent) { const s = document.createElement('span'); s.className = 'ch'; s.textContent = c; frag.append(s); out.push(s); }
+        child.replaceWith(frag);
+      } else walk(child);
+    }
+  };
+  walk(el);
+  return out;
+}
+$$('[data-split-letters]').forEach(splitLetters);
+splitLetters($('.mark-word'));
+
+/* ── вордмарк по ширине экрана ────────────────────── */
+function fit() {
+  for (const el of $$('[data-fit]')) {
+    el.style.fontSize = '100px';
+    const w = el.getBoundingClientRect().width;
+    const sup = el.parentElement.querySelector('sup');
+    const ps = getComputedStyle(el.parentElement);
+    const avail = el.parentElement.clientWidth - parseFloat(ps.paddingLeft) - parseFloat(ps.paddingRight) - (sup ? sup.getBoundingClientRect().width + 8 : 0);
+    el.style.fontSize = Math.floor(100 * avail / w * 0.995) + 'px';
+  }
+}
+
+/* ── прелоадер: каждое открытие страницы, кроме перехода по якорю ── */
+const loader = $('#loader');
+function reveal() {
+  root.style.setProperty('--d', '.05s');
+  root.classList.add('ready');
+  root.classList.remove('intro');
+}
+if (motion && !location.hash) {
+  root.classList.add('intro');
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  scrollTo(0, 0);
+  const count = $('b', loader);
+  const t0 = performance.now(), minTime = 2100;
+  let loaded = document.readyState === 'complete';
+  addEventListener('load', () => { loaded = true; }, {once: true});
+  const tick = now => {
+    const t = now - t0;
+    const shown = Math.min(loaded ? 100 : 92, Math.round(100 * clamp(t / minTime)));
+    count.textContent = shown;
+    if ((loaded && t >= minTime) || t > 4500) {
+      count.textContent = 100;
+      loader.classList.add('is-out');
+      setTimeout(reveal, 250);
+      setTimeout(() => loader.classList.add('is-gone'), 1100);
+    } else requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+} else {
+  loader.classList.add('is-gone');
+  requestAnimationFrame(reveal);
+}
+
+/* ── плавная прокрутка колесом (тачпады и телефоны остаются нативными) ── */
+const menu = $('#menu');
+let target = scrollY, current = scrollY, gliding = false;
+const maxScroll = () => root.scrollHeight - innerHeight;
+function glide() {
+  current += (target - current) * 0.11;
+  if (Math.abs(target - current) < 0.6) { current = target; gliding = false; }
+  scrollTo(0, current);
+  if (gliding) requestAnimationFrame(glide);
+}
+function glideTo(y) {
+  target = clamp(y, 0, maxScroll());
+  if (!gliding) { gliding = true; current = scrollY; requestAnimationFrame(glide); }
+}
+if (motion && finePointer) {
+  addEventListener('wheel', e => {
+    if (e.ctrlKey || menu.open || e.target.closest('textarea')) return;
+    if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    e.preventDefault();
+    const step = e.deltaMode === 1 ? e.deltaY * 40 : e.deltaMode === 2 ? e.deltaY * innerHeight : e.deltaY;
+    if (!gliding) target = scrollY;
+    glideTo(target + step);
+  }, {passive: false});
+  addEventListener('scroll', () => { if (!gliding) target = current = scrollY; }, {passive: true});
+  addEventListener('keydown', () => { gliding = false; }, {passive: true});
+}
+function goTo(el) {
+  const y = el.getBoundingClientRect().top + scrollY - (el.id === 'top' ? 0 : 0);
+  if (!motion) { scrollTo(0, y); return; }
+  if (finePointer) glideTo(y); else scrollTo({top: y, behavior: 'smooth'});
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]');
+  if (!a || a.hasAttribute('data-contact')) return;
+  const el = a.getAttribute('href') === '#top' ? document.body : $(a.getAttribute('href'));
+  if (!el) return;
+  e.preventDefault();
+  if (menu.open) menu.close();
+  goTo(el === document.body ? $('#top') : el);
+  history.replaceState(null, '', a.getAttribute('href') === '#top' ? location.pathname : a.getAttribute('href'));
+});
+
+/* ── меню ─────────────────────────────────────────── */
+const menuBtn = $('.bar-menu');
+menuBtn.addEventListener('click', () => { menu.showModal(); menuBtn.setAttribute('aria-expanded', 'true'); });
+menu.addEventListener('close', () => menuBtn.setAttribute('aria-expanded', 'false'));
+
+/* ── элементы сцен ────────────────────────────────── */
+const bar = $('#bar'), progress = $('.progress'), pct = $('.bar-pct b');
+const hero = $('.hero'), path = $('.path'), hello = $('.hello'), works = $('.works'), process = $('.process'), formats = $('.formats');
+const contact = $('.contact'), foot = $('.foot');
+const lightSections = [works, process, formats];
+const words = $$('.pw').map(w => ({el: w, ch: $$('.ch', w)}));
+const pathCount = $('.path-count b');
+const lines = $$('.hl').map(l => ({el: l, ch: splitDeep(l)}));
+const ticks = $$('.hello-ticks li');
+const track = $('.works-track'), cards = $$('.work'), worksIdx = $('.works-idx b');
+const pwords = $$('.pword'), psteps = $$('.pstep');
+const fill = $('[data-fill]');
+let fillWords = [];
+if (fill) {
+  const text = fill.textContent.trim().split(/\s+/);
+  fill.textContent = '';
+  fillWords = text.map((w, i) => { const s = document.createElement('span'); s.className = 'w'; s.textContent = w; fill.append(s, i < text.length - 1 ? ' ' : ''); return s; });
+}
+
+/* панорама из пикселей */
+const pano = $('.hello-pano'), canvas = $('canvas', pano), panoImg = $('img', pano), ctx = canvas.getContext('2d');
+const small = document.createElement('canvas'), sctx = small.getContext('2d');
+let lastPx = -1;
+function drawPano(px) {
+  if (!panoImg.complete || !panoImg.naturalWidth) return;
+  const w = pano.clientWidth, h = pano.clientHeight, dpr = Math.min(devicePixelRatio || 1, 2);
+  const cw = Math.round(w * dpr), ch = Math.round(h * dpr);
+  if (canvas.width !== cw || canvas.height !== ch) { canvas.width = cw; canvas.height = ch; lastPx = -1; }
+  if (px === lastPx) return;
+  lastPx = px;
+  const ir = panoImg.naturalWidth / panoImg.naturalHeight, cr = w / h;
+  let sw, sh, sx, sy;
+  if (ir > cr) { sh = panoImg.naturalHeight; sw = sh * cr; sx = (panoImg.naturalWidth - sw) / 2; sy = 0; }
+  else { sw = panoImg.naturalWidth; sh = sw / cr; sx = 0; sy = (panoImg.naturalHeight - sh) * .55; }
+  if (px <= 1) { ctx.imageSmoothingEnabled = true; ctx.drawImage(panoImg, sx, sy, sw, sh, 0, 0, cw, ch); return; }
+  const tw = Math.max(2, Math.round(w / px)), th = Math.max(1, Math.round(h / px));
+  small.width = tw; small.height = th;
+  sctx.drawImage(panoImg, sx, sy, sw, sh, 0, 0, tw, th);
+  ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(small, 0, 0, tw, th, 0, 0, cw, ch);
+}
+panoImg.addEventListener('load', () => { lastPx = -1; schedule(); });
+if (motion) panoImg.loading = 'eager';
+
+/* ── размеры закреплённых сцен ────────────────────── */
+let trackShift = 0;
+function measure() {
+  root.classList.toggle('motion-wide', motion && wideQuery.matches);
+  if (root.classList.contains('motion-wide')) {
+    track.style.transform = 'none';
+    trackShift = Math.max(0, track.scrollWidth - innerWidth);
+    works.style.setProperty('--len', (trackShift + innerHeight * 1.15) + 'px');
+  } else { trackShift = 0; works.style.removeProperty('--len'); }
+  path.style.setProperty('--len', '330vh');
+  hello.style.setProperty('--len', '380vh');
+  process.style.setProperty('--len', '460vh');
+  fit();
+  track.style.removeProperty('transform');
+  lastPx = -1;
+  schedule();
+}
+
+/* ── главный цикл прокрутки ───────────────────────── */
+let queued = false;
+function schedule() { if (!queued) { queued = true; requestAnimationFrame(update); } }
+const near = r => r.bottom > -100 && r.top < innerHeight + 100;
+let lastWord = -1, lastLine = -1, lastStep = -1, lastCard = -1;
+
+function update() {
+  queued = false;
+  const y = scrollY, vh = innerHeight, vw = innerWidth;
+  const p = clamp(y / Math.max(1, maxScroll()));
+  progress.style.setProperty('--p', p.toFixed(4));
+  pct.textContent = Math.round(p * 100);
+  root.classList.toggle('is-scrolled', y > vh * .6);
+  bar.classList.toggle('on-light', lightSections.some(s => { const r = s.getBoundingClientRect(); return r.top <= 42 && r.bottom > 42; }));
+
+  if (!motion) return;
+
+  /* первый экран: вордмарк, персонаж и гора едут с разной скоростью */
+  if (y < vh * 1.2) {
+    hero.style.setProperty('--my', (y * .32).toFixed(1) + 'px');
+    hero.style.setProperty('--gy', (y * .12).toFixed(1) + 'px');
+    hero.style.setProperty('--gs', (1 + y / vh * .05).toFixed(4));
+    hero.style.setProperty('--ay', (y * .45).toFixed(1) + 'px');
+  }
+
+  /* «Замысел → Чертёж → Сайт» */
+  let r = path.getBoundingClientRect();
+  if (near(r)) {
+    const pp = clamp((vh - r.top) / r.height);
+    words.forEach((w, i) => {
+      const local = pp * 3.15 - i * 1.02 - .1, n = w.ch.length, last = i === words.length - 1;
+      w.ch.forEach((c, j) => {
+        const a = clamp((local - j / n * .3) / .28);
+        const b = last ? 0 : clamp((local - .74 - j / n * .14) / .16);
+        const o = a * (1 - b);
+        c.style.setProperty('--o', o.toFixed(3));
+        c.style.setProperty('--b', ((1 - o) * 22).toFixed(1));
+      });
+    });
+    const wi = Math.min(2, Math.max(0, Math.floor(pp * 3.15 - .1)));
+    if (wi !== lastWord) { lastWord = wi; pathCount.textContent = '0' + (wi + 1); }
+    path.style.setProperty('--dash', (1 - clamp((pp - .08) / .82)).toFixed(4));
+    path.style.setProperty('--sy', ((1 - pp) * vh * .42).toFixed(1) + 'px');
+    path.style.setProperty('--ss', (.5 + pp * .5).toFixed(3));
+    path.style.setProperty('--so', (.25 + pp * .75).toFixed(3));
+  }
+
+  /* знакомство: пиксели → картинка, реплики печатаются прокруткой */
+  r = hello.getBoundingClientRect();
+  if (near(r)) {
+    const run = r.height - vh, q = clamp(-r.top / run);
+    const t = clamp((vh - r.top) / (vh + run * .22));
+    drawPano(t >= 1 ? 1 : Math.round(2 + Math.pow(1 - t, 2) * 64));
+    const lp = clamp((q - .14) / .8) * lines.length;
+    const li = Math.min(lines.length - 1, Math.floor(lp)), local = lp - li;
+    if (li !== lastLine) { lines.forEach((l, k) => l.el.classList.toggle('is-on', k === li)); lastLine = li; }
+    const l = lines[li], shown = Math.ceil(clamp(local / .62) * l.ch.length);
+    l.ch.forEach((c, k) => c.classList.toggle('on', k < shown || q >= .99));
+    ticks.forEach((tk, k) => tk.style.setProperty('--t', k < li ? 1 : k > li ? 0 : clamp(local / .62).toFixed(3)));
+    const wr = works.getBoundingClientRect();
+    const k = clamp((vh - wr.top) / vh);
+    hello.style.setProperty('--hs', (1 - k * .06).toFixed(4));
+    hello.style.setProperty('--ho', (1 - k * .55).toFixed(3));
+  }
+
+  /* работы: лента едет вбок, карточки раскрываются */
+  r = works.getBoundingClientRect();
+  if (near(r) && trackShift) {
+    const wp = clamp(-r.top / (r.height - vh));
+    track.style.setProperty('--tx', (-wp * trackShift).toFixed(1) + 'px');
+    works.style.setProperty('--wp', wp.toFixed(4));
+    let best = 0, bestD = 1e9;
+    cards.forEach((c, i) => {
+      const cr = c.getBoundingClientRect();
+      c.style.setProperty('--in', clamp((vw - cr.left + 40) / (vw * .38)).toFixed(3));
+      c.style.setProperty('--px', (((cr.left + cr.width / 2) - vw / 2) / vw * -7).toFixed(2) + '%');
+      const d = Math.abs(cr.left - vw * .1);
+      if (d < bestD) { bestD = d; best = i; }
+    });
+    if (best !== lastCard) { lastCard = best; worksIdx.textContent = String(best + 1).padStart(2, '0'); }
+  }
+
+  /* процесс: огромное слово меняется по шагам */
+  r = process.getBoundingClientRect();
+  if (near(r) && root.classList.contains('motion-wide')) {
+    const q = clamp(-r.top / (r.height - vh));
+    const step = Math.min(4, Math.floor(q * 5));
+    if (step !== lastStep) {
+      lastStep = step;
+      pwords.forEach((w, i) => { w.classList.toggle('is-on', i === step); w.classList.toggle('is-past', i < step); });
+      psteps.forEach((s, i) => { s.classList.toggle('is-on', i === step); s.classList.toggle('is-done', i < step); });
+    }
+  }
+
+  /* отзыв: слова заливаются светом */
+  if (fill) {
+    r = fill.getBoundingClientRect();
+    if (near(r)) {
+      const t = clamp((vh * .82 - r.top) / (r.height + vh * .3));
+      const n = fillWords.length;
+      fillWords.forEach((w, i) => w.style.setProperty('--f', clamp(t * n * 1.2 - i).toFixed(2)));
+    }
+  }
+
+  /* заявка: восьмигранник доворачивается, персонаж выходит */
+  r = contact.getBoundingClientRect();
+  if (near(r)) {
+    const k = clamp((vh - r.top) / (vh * .9));
+    contact.style.setProperty('--or', ((1 - k) * -14).toFixed(2) + 'deg');
+    contact.style.setProperty('--os', (.88 + k * .12).toFixed(4));
+    contact.style.setProperty('--cx', ((1 - k) * -70).toFixed(1) + 'px');
+  }
+
+  r = foot.getBoundingClientRect();
+  if (near(r)) foot.style.setProperty('--fy', ((1 - clamp((vh - r.top) / r.height)) * 90).toFixed(1) + 'px');
+}
+addEventListener('scroll', schedule, {passive: true});
+let resizeTimer;
+addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(measure, 120); });
+wideQuery.addEventListener('change', measure);
+document.fonts.ready.then(measure);
+measure();
+
+if (!motion) {   /* статичный режим: всё сразу видно */
+  lines.forEach(l => { l.el.classList.add('is-on'); l.ch.forEach(c => c.classList.add('on')); });
+  pwords[0]?.classList.add('is-on');
+}
+
+/* ── появление заголовков и карточек ──────────────── */
+const io = new IntersectionObserver(entries => entries.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+}), {rootMargin: '0px 0px -12% 0px'});
+$$('.h-big, [data-in]').forEach(el => motion ? io.observe(el) : el.classList.add('is-in'));
+
+/* ── курсор ───────────────────────────────────────── */
+if (motion && finePointer) {
+  root.classList.add('has-cursor');
+  const cur = $('.cursor'), label = $('span', cur);
+  let mx = -100, my = -100, cx = -100, cy = -100;
+  addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; }, {passive: true});
+  (function loop() {
+    cx += (mx - cx) * .2; cy += (my - cy) * .2;
+    cur.style.setProperty('--cx', cx.toFixed(1) + 'px'); cur.style.setProperty('--cy', cy.toFixed(1) + 'px');
+    requestAnimationFrame(loop);
+  })();
+  document.addEventListener('pointerover', e => {
+    const tagged = e.target.closest('[data-cursor]');
+    const link = e.target.closest('a, button, summary, label, input, textarea');
+    cur.classList.toggle('is-label', !!tagged);
+    cur.classList.toggle('is-link', !tagged && !!link);
+    label.textContent = tagged ? tagged.dataset.cursor : '';
+  });
+  document.addEventListener('pointerleave', () => { mx = my = -100; });
+}
+
+/* ── заявка ───────────────────────────────────────── */
+const form = $('#brief');
+const DRAFT = 'hikari-brief';
+const readDraft = () => { try { return JSON.parse(sessionStorage.getItem(DRAFT)) || {}; } catch { return {}; } };
+const writeDraft = patch => { try { sessionStorage.setItem(DRAFT, JSON.stringify({...readDraft(), ...patch})); } catch {} };
+function phoneDigits(v) {
+  v = v.trim();
+  const d = v.replace(/\D/g, '');
+  return (v.startsWith('+7') || /^[78]/.test(d) && (v.startsWith('8') || v.startsWith('7') || d.length > 10) ? d.slice(1) : d).slice(0, 10);
+}
+function formatPhone(v, final = false) {
+  const d = phoneDigits(v);
+  if (!d) return !final && /\d/.test(v) ? '+7 (' : '';
+  let out = '+7 (' + d.slice(0, 3);
+  if (d.length >= 3) out += ') ' + d.slice(3, 6);
+  if (d.length >= 6) out += '-' + d.slice(6, 8);
+  if (d.length >= 8) out += '-' + d.slice(8, 10);
+  return out;
+}
+const tgName = v => v.trim().replace(/^(https?:\/\/)?(t\.me|telegram\.me)\//i, '').replace(/^@/, '');
+if (form) {
+  const done = $('#brief-done'), ref = $('#brief-ref'), status = $('#done-status');
+  const name = $('#brief-name'), phone = $('#brief-phone'), tg = $('#brief-tg'), task = $('#brief-task');
+  const telegram = form.dataset.telegram;
+  let reference = '';
+  const kind = () => form.elements.kind.value;
+  const setReference = title => { reference = title || ''; ref.hidden = !reference; $('b', ref).textContent = reference ? '«' + reference + '»' : ''; };
+  $('button', ref).addEventListener('click', () => { setReference(''); writeDraft({ref: ''}); });
+  function checkName() {
+    const message = name.value.trim().length < 2 ? 'Напишите, как к вам обращаться.' : '';
+    name.setAttribute('aria-invalid', String(!!message));
+    $('#brief-name-error').textContent = message;
+    return !message;
+  }
+  function checkContact() {
+    const p = phone.value.trim(), t = tgName(tg.value);
+    const phoneBad = p && phoneDigits(p).length !== 10, tgBad = t && !/^[A-Za-z0-9_]{5,32}$/.test(t);
+    let message = '';
+    if (!p && !t) message = 'Оставьте телефон или Telegram — по нему я свяжусь.';
+    else if (phoneBad) message = 'Проверьте номер: после +7 нужно 10 цифр.';
+    else if (tgBad) message = 'Ник в Telegram — от 5 символов: латиница, цифры и «_».';
+    phone.setAttribute('aria-invalid', String(!p && !t || !!phoneBad));
+    tg.setAttribute('aria-invalid', String(!p && !t || !!tgBad));
+    $('#brief-contact-error').textContent = message;
+    return !message;
+  }
+  phone.addEventListener('input', e => { if (e.inputType && e.inputType.startsWith('delete')) return; phone.value = formatPhone(phone.value); });
+  phone.addEventListener('blur', () => { if (phone.value) phone.value = formatPhone(phone.value, true); if (phone.value || tg.value) checkContact(); });
+  tg.addEventListener('blur', () => { const t = tgName(tg.value); tg.value = t ? '@' + t : ''; if (phone.value || tg.value) checkContact(); });
+  name.addEventListener('blur', () => { if (name.value) checkName(); });
+  const save = () => writeDraft({name: name.value, phone: phone.value, tg: tg.value, task: task.value, kind: kind(), ref: reference});
+  for (const field of [name, phone, tg, task]) field.addEventListener('input', () => {
+    if (field === name && name.getAttribute('aria-invalid') === 'true') checkName();
+    if ((field === phone || field === tg) && $('#brief-contact-error').textContent) checkContact();
+    save();
+  });
+  form.addEventListener('change', save);
+  const draft = readDraft();
+  name.value = draft.name || ''; phone.value = draft.phone || ''; tg.value = draft.tg || ''; task.value = draft.task || '';
+  if (draft.kind) { const radio = $$('input[name="kind"]', form).find(r => r.value === draft.kind); if (radio) radio.checked = true; }
+  if (draft.ref) setReference(draft.ref);
+
+  const contacts = () => [phone.value.trim() && 'тел. ' + phone.value.trim(), tgName(tg.value) && 'Telegram @' + tgName(tg.value)].filter(Boolean);
+  const message = () => ['Здравствуйте! Хочу обсудить сайт.', 'Имя: ' + name.value.trim(),
+    phone.value.trim() && 'Телефон: ' + phone.value.trim(), tgName(tg.value) && 'Telegram: @' + tgName(tg.value),
+    kind() && 'Формат: ' + kind(), reference && 'Ориентир из портфолио: «' + reference + '»', task.value.trim() && 'Задача: ' + task.value.trim()].filter(Boolean).join('\n');
+  async function deliver() {
+    if (!/^https?:$/.test(location.protocol) || location.hostname.endsWith('.github.io')) return false;
+    try {
+      const reply = (name.value.trim() + '; ' + contacts().join('; ')).slice(0, 150);
+      const response = await fetch('/api/requests', {method: 'POST', headers: {'Content-Type': 'application/json'}, signal: AbortSignal.timeout(7000),
+        body: JSON.stringify({id: crypto.randomUUID(), kind: kind() || 'Пока не знаю', task: task.value.trim() || 'Без комментария', reply, reference})});
+      return response.status === 201;
+    } catch { return false; }
+  }
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const okName = checkName(), okContact = checkContact();
+    if (!okName) { name.focus(); return; }
+    if (!okContact) { (phone.value || !tg.value ? phone : tg).focus(); return; }
+    const button = $('[type="submit"]', form), text = message();
+    button.disabled = true;
+    const delivered = await deliver();
+    button.disabled = false;
+    status.textContent = '';
+    $('#done-title').textContent = delivered ? 'Заявка принята' : 'Остался один шаг';
+    $('#done-text').textContent = delivered
+      ? `Спасибо, ${name.value.trim()}! Свяжусь с вами: ${contacts().join(', ')}.`
+      : 'Заявка собрана. Откройте Telegram — текст уже будет в поле ввода, останется нажать «Отправить». Если Telegram нет, скопируйте текст и пришлите на Профи.ру.';
+    $('#done-message').textContent = text; $('#done-message').hidden = delivered;
+    $('#done-tg').href = telegram + '?text=' + encodeURIComponent(text); $('#done-tg').hidden = delivered;
+    $('#done-copy').hidden = delivered;
+    form.hidden = true; done.hidden = false; done.focus({preventScroll: true});
+    if (delivered) { try { sessionStorage.removeItem(DRAFT); } catch {} form.reset(); setReference(''); }
+  });
+  $('#done-copy').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText($('#done-message').textContent); status.textContent = 'Текст заявки скопирован.'; }
+    catch { const range = document.createRange(); range.selectNodeContents($('#done-message')); getSelection().removeAllRanges(); getSelection().addRange(range); status.textContent = 'Текст выделен — скопируйте его.'; }
+  });
+  $('#done-new').addEventListener('click', () => { done.hidden = true; form.hidden = false; name.focus(); });
+
+  /* любая кнопка «Обсудить…» ведёт к форме и подставляет формат */
+  document.addEventListener('click', e => {
+    const trigger = e.target.closest('[data-contact]');
+    if (!trigger) return;
+    e.preventDefault();
+    if (menu.open) menu.close();
+    if (trigger.dataset.kind) { const radio = $$('input[name="kind"]', form).find(r => r.value === trigger.dataset.kind); if (radio) radio.checked = true; }
+    save();
+    done.hidden = true; form.hidden = false;
+    goTo($('#contact'));
+    setTimeout(() => name.focus({preventScroll: true}), motion ? 1400 : 0);
+  });
+}

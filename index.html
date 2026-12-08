@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daniru Hikari — дизайн и разработка сайтов под ключ</title>
+<meta name="description" content="Лендинги, сайты компаний и интернет-магазины под ключ. Больше 30 сайтов в портфолио, рейтинг 5,0 на Профи.ру. Оплата 50/50.">
+<meta name="theme-color" content="#0f0f10">
+<link rel="icon" href="assets/dh-icon-84.webp" type="image/webp">
+<link rel="preload" href="fonts/ui.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/guide.webp" as="image" type="image/webp">
+<link rel="stylesheet" href="tune.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<!-- Прелоадер: иероглиф 光 («хикари», свет) пишется кистью, ставится печать, шторка уходит вверх -->
+<div class="loader" id="loader" aria-hidden="true">
+  <svg class="loader-kanji" viewBox="0 0 100 100">
+    <path pathLength="1" style="--i:0" d="M50 9 L50 37"/>
+    <path pathLength="1" style="--i:1" d="M27 17 L35 33"/>
+    <path pathLength="1" style="--i:2" d="M73 15 L64 33"/>
+    <path pathLength="1" style="--i:3" d="M12 46 L88 45"/>
+    <path pathLength="1" style="--i:4" d="M41 47 C41 67 33 81 14 92"/>
+    <path pathLength="1" style="--i:5" d="M60 47 L60 83 C60 90 64 92 72 92 L86 92 L88 81"/>
+  </svg>
+  <img class="loader-seal" src="assets/seal-128.webp" width="128" height="111" alt="">
+  <p class="loader-count mono"><b>0</b>%</p>
+  <p class="loader-name mono">Daniru Hikari · веб-мастерская</p>
+</div>
+
+<a class="skip-link" href="#main">К содержанию</a>
+
+<header class="bar" id="bar">
+  <a class="bar-logo" href="#top" aria-label="Daniru Hikari, в начало"><img src="assets/dh-icon-84.webp" width="42" height="42" alt=""></a>
+  <span class="bar-name" aria-hidden="true">Daniru Hikari<sup>©</sup></span>
+  <nav class="bar-nav" aria-label="Разделы">
+    <a class="pill" href="#works">Работы</a>
+    <a class="pill" href="#process">Как работаю</a>
+    <a class="pill" href="#formats">Цены</a>
+    <a class="pill pill--accent" href="#contact" data-contact>Обсудить проект</a>
+  </nav>
+  <button class="bar-menu" type="button" aria-label="Открыть меню" aria-controls="menu" aria-expanded="false"><span></span><span></span></button>
+  <span class="bar-pct mono" aria-hidden="true"><b>0</b>%</span>
+</header>
+<div class="progress" aria-hidden="true"><i></i></div>
+
+<dialog class="menu" id="menu" aria-label="Меню">
+  <nav aria-label="Разделы сайта">
+    <a href="#works"><small class="mono">01</small>Работы</a>
+    <a href="#process"><small class="mono">02</small>Как работаю</a>
+    <a href="#formats"><small class="mono">03</small>Форматы и цены</a>
+    <a href="#reviews"><small class="mono">04</small>Отзывы</a>
+    <a href="#faq"><small class="mono">05</small>Вопросы</a>
+    <a href="#contact" data-contact><small class="mono">06</small>Обсудить проект</a>
+  </nav>
+  <div class="menu-foot">
+    <a href="https://t.me/bestysad" target="_blank" rel="noopener">Telegram</a>
+    <a href="https://profi.ru/profile/NisimuraDN/" target="_blank" rel="noopener">Профи.ру</a>
+    <a href="https://www.avito.ru/8216974468" target="_blank" rel="noopener">Авито</a>
+  </div>
+  <form method="dialog"><button class="menu-close" type="submit" aria-label="Закрыть меню"><span></span><span></span></button></form>
+</dialog>
+
+<main id="main">
+
+<!-- 1. Первый экран -->
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="hero-art" aria-hidden="true"><img src="assets/fuji-900.webp" width="900" height="900" alt="" fetchpriority="high"></div>
+
+  <a class="hero-card" href="#works" aria-label="Смотреть работы">
+    <span class="mono">Свежие работы</span>
+    <span class="hero-card-pics" aria-hidden="true">
+      <img src="assets/cases/caraush-paired-800.webp" width="800" height="533" alt="">
+      <img src="assets/cases/kardan-paired-800.webp" width="800" height="533" alt="">
+      <img src="assets/cases/label-paired-800.webp" width="800" height="533" alt="">
+    </span>
+    <span class="hero-card-names" aria-hidden="true"><b>Caraush Atelier</b><b>ОМК</b><b>Label Sticker</b></span>
+  </a>
+
+  <div class="hero-copy">
+    <p class="mono hero-kicker" data-split>Дизайн и разработка сайтов под ключ</p>
+    <h1 id="hero-title" class="hero-title"><span class="line"><span>Ваш следующий</span></span> <span class="line"><span>сайт <em>создам&nbsp;я.</em></span></span></h1>
+    <div class="hero-actions">
+      <a class="btn btn--accent" href="#contact" data-contact>Обсудить проект<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn--ghost" href="#works">Смотреть работы</a>
+    </div>
+  </div>
+
+  <img class="hero-guide" src="assets/guide.webp" width="887" height="1774" alt="" aria-hidden="true">
+
+  <div class="mark" aria-hidden="true"><span class="mark-word" data-fit>Daniru Hikari</span><sup class="mark-c">©</sup></div>
+
+  <div class="hero-foot mono">
+    <p>Лендинги · сайты компаний<br>интернет-магазины · доработка</p>
+    <p class="hero-facts"><span><b data-count="5,0">5,0</b> на Профи.ру</span><span><b data-count="21">21</b> отзыв</span><span><b data-count="30" data-suffix="+">30+</b> сайтов</span></p>
+  </div>
+</section>
+
+<!-- 2. Закреплённый экран: слова проявляются из размытия, кисть тянет алую линию, поднимается солнце -->
+<section class="path" id="path" aria-labelledby="path-title">
+  <div class="pin">
+    <img class="path-sun" src="assets/scarlet-sun-800.webp" width="800" height="800" alt="" aria-hidden="true" loading="lazy">
+    <svg class="path-stroke" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <path class="s1" pathLength="1" d="M-40 640 C 260 470, 470 760, 790 560 S 1290 300, 1660 420"/>
+      <path class="s2" pathLength="1" d="M-40 662 C 270 500, 480 780, 800 584 S 1300 330, 1660 446"/>
+    </svg>
+    <h2 class="sr-only" id="path-title">От замысла до готового сайта</h2>
+    <p class="path-words" aria-hidden="true">
+      <span class="pw" data-split-letters>Замысел</span>
+      <span class="pw" data-split-letters>Чертёж</span>
+      <span class="pw" data-split-letters>Сайт</span>
+    </p>
+    <div class="path-meta mono" aria-hidden="true"><span>От разговора до вашего домена</span><span class="path-count"><b>01</b> / 03</span></div>
+  </div>
+</section>
+
+<!-- 3. Знакомство: панорама собирается из пикселей, Данил говорит репликами -->
+<section class="hello" id="hello" aria-labelledby="hello-title">
+  <div class="pin">
+    <div class="hello-pano" aria-hidden="true">
+      <canvas></canvas>
+      <img src="assets/evening-engraving-1536.webp" width="1536" height="768" alt="" loading="lazy" decoding="async">
+    </div>
+    <div class="hello-dialog">
+      <img class="hello-seal hello-seal--l" src="assets/seal-128.webp" width="128" height="111" alt="" aria-hidden="true" loading="lazy">
+      <div class="hello-face"><img src="assets/conversation-625.webp" width="625" height="625" alt="Данил — Daniru Hikari" loading="lazy"><span class="mono">Daniru Hikari</span></div>
+      <div class="hello-text">
+        <h2 class="sr-only" id="hello-title">Знакомство</h2>
+        <div class="hello-lines">
+          <p class="hl">А,&nbsp;вот и&nbsp;вы. Я&nbsp;<mark>Данил</mark>&nbsp;— делаю сайты под именем Daniru&nbsp;Hikari.</p>
+          <p class="hl">Лендинги, сайты компаний, <mark>магазины</mark>. Беру и&nbsp;готовые сайты на&nbsp;доработку.</p>
+          <p class="hl">В&nbsp;портфолио <mark>больше 30&nbsp;сайтов</mark>, на&nbsp;Профи.ру&nbsp;— 5,0 по&nbsp;21&nbsp;отзыву.</p>
+          <p class="hl">Оплата <mark>50&nbsp;/&nbsp;50</mark>: половина на&nbsp;старте, половина&nbsp;— когда вы приняли сайт.</p>
+          <p class="hl">Листайте дальше&nbsp;— покажу <mark>работы</mark>.</p>
+        </div>
+        <ol class="hello-ticks" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li></ol>
+      </div>
+      <a class="hello-skip pill" href="#works">Пропустить</a>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Работы: светлая бумага наезжает на тёмный экран, лента кейсов едет вбок -->
+<section class="works sheet" id="works" aria-labelledby="works-title">
+  <div class="pin works-pin">
+    <div class="wrap works-head">
+      <h2 class="h-big" id="works-title" data-split-letters>Работы</h2>
+      <p class="works-count mono">(09)</p>
+      <p class="works-lead">Лендинги, магазины, сайты компаний и&nbsp;редизайн. У&nbsp;каждого кейса своя страница: задача, что сделано, результат.</p>
+    </div>
+    <div class="works-rail">
+      <ol class="works-track">
+        <li><a class="work" href="https://ttigarmilioner.github.io/daniru-hikari-v1/works/caraush.html" data-cursor="Открыть">
+          <span class="work-pic"><img src="assets/cases/caraush-paired-800.webp" srcset="assets/cases/caraush-paired-800.webp 800w, assets/cases/caraush-paired.webp 1536w" sizes="(max-width: 1023px) 84vw, 40vw" width="800" height="533" alt="Caraush Atelier на ноутбуке и телефоне" loading="lazy"></span>
+          <span class="work-row"><span class="work-num mono">01</span><span class="work-title">Caraush Atelier</span></span>
+          <span class="work-meta mono">Лендинг · корпусная мебель · 2026</span></a></li>
+        <li><a class="work" href="https://ttigarmilioner.github.io/daniru-hikari-v1/works/kardan.html" data-cursor="Открыть">
+          <span class="work-pic"><img src="assets/cases/kardan-paired-800.webp" srcset="assets/cases/kardan-paired-800.webp 800w, assets/cases/kardan-paired.webp 1536w" sizes="(max-width: 1023px) 84vw, 40vw" width="800" height="533" alt="Магазин ОМК на ноутбуке и телефоне" loading="lazy"></span>
+          <span class="work-row"><span class="work-num mono">02</span><span class="work-title">ОМК</span></span>
+          <span class="work-meta mono">Интернет-магазин · карданные валы · 2026</span></a></li>
+        <li><a class="work" href="https://ttigarmilioner.github.io/daniru-hikari-v1/works/label.html" data-cursor="Открыть">
+          <span class="work-pic"><img src="assets/cases/label-paired-800.webp" srcset="assets/cases/label-paired-800.webp 800w, assets/cases/label-paired.webp 1536w" sizes="(max-width: 1023px) 84vw, 40vw" width="800" height="533" alt="Сайт Label Sticker на ноутбуке и телефоне" loading="lazy"></span>
+          <span class="work-row"><span class="work-num mono">03</span><span class="work-title">Label Sticker</span></span>
+          <span class="work-meta mono">Сайт компании · термоэтикетки · 2026</span></a></li>
+        <li><a class="work" href="https://ttigarmilioner.github.io/daniru-hikari-v1/works/burelom.html" data-cursor="Открыть">
+          <span class="work-pic"><img src="assets/cases/burelom-paired-800.webp" srcset="assets/cases/burelom-paired-800.webp 800w, assets/cases/burelom-paired.webp 1536w" sizes="(max-width: 1023px) 84vw, 40vw" width="800" height="533" alt="Лендинг Бурелом на ноутбуке и телефоне" loading="lazy"></span>
+          <span class="work-row"><span class="work-num mono">04</span><span class="work-title">Бурелом</span></span>
+          <span class="work-meta mono">Лендинг · алмазное бурение · 2026</span></a></li>
+        <li><a class="work" href="https://ttigarmilioner.github.io/daniru-hikari-v1/works/pharmalord.html" data-cursor="Открыть">
+          <span class="work-pic"><img src="assets/cases/pharmalord-paired-800.webp" srcset="assets/cases/pharmalord-paired-800.webp 800w, assets/cases/pharmalord-paired.webp 1536w" sizes="(max-width: 1023px) 84vw, 40vw" width="800" height="533" alt="B2B-магазин Фарма Лорд на ноутбуке и телефоне" loading="lazy"></span>
+          <span class="work-row"><span class="work-num mono">05</span><span class="work-title">Фарма Лорд</span></span>
+          <span class="work-meta mono">B2B-магазин · медрасходники · 2026</span></a></li>
+        <li><a class="work" href="https://ttigarmilioner.github.io/daniru-hikari-v1/works/verde.html" data-cursor="Открыть">
+          <span class="work-pic"><img src="assets/cases/verde-paired-800.webp" srcset="assets/cases/verde-paired-800.webp 800w, assets/cases/verde-paired.webp 1536w" sizes="(max-width: 1023px) 84vw, 40vw" width="800" height="533" alt="Сайт Verde на ноутбуке и телефоне" loading="lazy"></span>
+          <span class="work-row"><span class="work-num mono">06</span><span class="work-title">Verde</span></span>
+          <span class="work-meta mono">Редизайн · остекление · 2026</span></a></li>
+        <li><a class="work" href="https://ttigarmilioner.github.io/daniru-hikari-v1/works/uuprof.html" data-cursor="Открыть">
+          <span class="work-pic"><img src="assets/cases/uuprof-paired-800.webp" srcset="assets/cases/uuprof-paired-800.webp 800w, assets/cases/uuprof-paired.webp 1536w" sizes="(max-width: 1023px) 84vw, 40vw" width="800" height="533" alt="Сайт СтройКапитал на ноутбуке и телефоне" loading="lazy"></span>
+          <span class="work-row"><span class="work-num mono">07</span><span class="work-title">СтройКапитал</span></span>
+          <span class="work-meta mono">Доработка · дома из бруса · 2026</span></a></li>
+        <li><a class="work" href="https://ttigarmilioner.github.io/daniru-hikari-v1/works/art.html" data-cursor="Открыть">
+          <span class="work-pic"><img src="assets/paired-exhibition-800.webp" srcset="assets/paired-exhibition-800.webp 800w, assets/paired-exhibition-1536.webp 1536w" sizes="(max-width: 1023px) 84vw, 40vw" width="800" height="533" alt="Концепт сайта выставки на ноутбуке и телефоне" loading="lazy"></span>
+          <span class="work-row"><span class="work-num mono">08</span><span class="work-title">Искусство будущего</span></span>
+          <span class="work-meta mono">Концепт · выставка · 2026</span></a></li>
+        <li><a class="work" href="https://ttigarmilioner.github.io/daniru-hikari-v1/works/conf.html" data-cursor="Открыть">
+          <span class="work-pic"><img src="assets/paired-conference-800.webp" srcset="assets/paired-conference-800.webp 800w, assets/paired-conference-1536.webp 1536w" sizes="(max-width: 1023px) 84vw, 40vw" width="800" height="533" alt="Концепт лендинга конференции на ноутбуке и телефоне" loading="lazy"></span>
+          <span class="work-row"><span class="work-num mono">09</span><span class="work-title">Дизайн. Технологии. Будущее.</span></span>
+          <span class="work-meta mono">Концепт · конференция · 2026</span></a></li>
+        <li class="work-end"><a class="all-cases" href="https://ttigarmilioner.github.io/daniru-hikari-v1/works.html" data-cursor="Все">
+          <span>Все кейсы</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      </ol>
+    </div>
+    <div class="wrap works-bar mono" aria-hidden="true"><span>Листайте</span><span class="works-line"><i></i></span><span class="works-idx"><b>01</b> / 09</span></div>
+  </div>
+</section>
+
+<!-- 5. Как рождается сайт: огромное слово меняется по шагам -->
+<section class="process sheet-cont" id="process" aria-labelledby="process-title">
+  <div class="pin process-pin">
+    <div class="wrap process-top">
+      <h2 class="process-title" id="process-title">Как рождается<br>сайт</h2>
+      <p class="process-pay"><span class="mono">Оплата</span><b>50 / 50</b><span>Половина перед стартом, половина&nbsp;— когда сайт готов. Крупные проекты&nbsp;— 40&nbsp;/&nbsp;40&nbsp;/&nbsp;20.</span></p>
+    </div>
+    <p class="process-word" aria-hidden="true">
+      <span class="pword is-on" data-split-letters>Знакомство</span>
+      <span class="pword" data-split-letters>Структура</span>
+      <span class="pword" data-split-letters>Дизайн</span>
+      <span class="pword" data-split-letters>Разработка</span>
+      <span class="pword" data-split-letters>Запуск</span>
+    </p>
+    <ol class="wrap process-steps">
+      <li class="pstep is-on"><span class="mono">(1)</span><h3>Знакомство</h3><p>Обсуждаем задачу, смотрим сайты, которые вам нравятся. Фиксирую объём, цену и&nbsp;срок до&nbsp;начала работы.</p><p class="pstep-out mono">Итог: цена и срок</p></li>
+      <li class="pstep"><span class="mono">(2)</span><h3>Структура</h3><p>Собираю прототип: какие блоки будут на&nbsp;странице, в&nbsp;каком порядке и&nbsp;что в&nbsp;них написано.</p><p class="pstep-out mono">Итог: прототип</p></li>
+      <li class="pstep"><span class="mono">(3)</span><h3>Дизайн</h3><p>Рисую первый экран и&nbsp;согласую с&nbsp;вами стиль. После этого оформляю остальные страницы.</p><p class="pstep-out mono">Итог: макет</p></li>
+      <li class="pstep"><span class="mono">(4)</span><h3>Разработка</h3><p>Собираю сайт, адаптирую под телефоны, подключаю формы заявок и&nbsp;аналитику. Показываю на&nbsp;тестовом адресе.</p><p class="pstep-out mono">Итог: сайт на тестовом адресе</p></li>
+      <li class="pstep"><span class="mono">(5)</span><h3>Запуск</h3><p>Переношу сайт на&nbsp;ваш домен, передаю все доступы и&nbsp;показываю, как менять тексты и&nbsp;фото.</p><p class="pstep-out mono">Итог: сайт на вашем домене</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 6. Форматы и цены -->
+<section class="formats sheet-cont" id="formats" aria-labelledby="formats-title">
+  <div class="wrap">
+    <div class="formats-head">
+      <h2 class="h-big" id="formats-title" data-split-letters>Форматы</h2>
+      <p class="formats-lead">Что вы запускаете? Цены стартовые: точную назову до&nbsp;начала работы, после разговора о&nbsp;задаче.</p>
+    </div>
+    <div class="fgrid">
+      <article class="fcard fcard--wide" data-in>
+        <div class="fcard-pic"><img src="assets/author-landing-625.webp" width="625" height="625" alt="" loading="lazy"></div>
+        <div class="fcard-body">
+          <p class="mono">01 · Лендинг</p>
+          <h3>Одна страница&nbsp;— <em>одно предложение.</em></h3>
+          <p>Для услуги, события или продукта. Страница ведёт посетителя от&nbsp;первого экрана к&nbsp;заявке.</p>
+          <ul><li>Структура и тексты по вашей информации</li><li>Дизайн под ваш бизнес</li><li>Вёрстка для телефона и компьютера</li><li>Форма заявки, домен и Метрика</li></ul>
+          <div class="fcard-foot"><p class="price">от 20 000 ₽<span class="mono">от 5 рабочих дней</span></p><a class="btn btn--dark" href="#contact" data-contact data-kind="Лендинг">Обсудить лендинг<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+        </div>
+      </article>
+      <article class="fcard fcard--tall" data-in>
+        <div class="fcard-pic"><img src="assets/author-store-625.webp" width="625" height="625" alt="" loading="lazy"></div>
+        <div class="fcard-body">
+          <p class="mono">02 · Магазин</p>
+          <h3>Каталог, корзина&nbsp;— <em>и&nbsp;заказ.</em></h3>
+          <ul><li>Каталог с фильтрами</li><li>Загрузка товаров из таблицы</li><li>Корзина, оплата, доставка</li><li>Заказ по счёту для опта</li></ul>
+          <div class="fcard-foot"><p class="price">от 40 000 ₽<span class="mono">от 3 недель</span></p><a class="btn btn--dark" href="#contact" data-contact data-kind="Магазин">Обсудить магазин<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+        </div>
+      </article>
+      <article class="fcard" data-in>
+        <div class="fcard-pic"><img src="assets/author-company-625.webp" width="625" height="625" alt="" loading="lazy"></div>
+        <div class="fcard-body">
+          <p class="mono">03 · Сайт компании</p>
+          <h3>Несколько страниц&nbsp;— <em>вся компания.</em></h3>
+          <div class="fcard-foot"><p class="price">от 20 000 ₽<span class="mono">от 10 рабочих дней</span></p><a class="btn btn--dark" href="#contact" data-contact data-kind="Сайт компании">Обсудить сайт<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+        </div>
+      </article>
+      <article class="fcard" data-in>
+        <div class="fcard-pic"><img src="assets/author-profile-625.webp" width="625" height="625" alt="" loading="lazy"></div>
+        <div class="fcard-body">
+          <p class="mono">04 · Визитка</p>
+          <h3>Коротко о&nbsp;вас&nbsp;— <em>и&nbsp;как связаться.</em></h3>
+          <div class="fcard-foot"><p class="price">от 20 000 ₽<span class="mono">от 10 рабочих дней</span></p><a class="btn btn--dark" href="#contact" data-contact data-kind="Сайт-визитка">Обсудить визитку<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+        </div>
+      </article>
+      <article class="fcard" data-in>
+        <div class="fcard-pic"><img src="assets/conversation-625.webp" width="625" height="625" alt="" loading="lazy"></div>
+        <div class="fcard-body">
+          <p class="mono">05 · Доработка</p>
+          <h3>Сайт уже есть&nbsp;— <em>сделаю лучше.</em></h3>
+          <div class="fcard-foot"><p class="price">от 7 000 ₽<span class="mono">от 1 рабочего дня</span></p><a class="btn btn--dark" href="#contact" data-contact data-kind="Доработка">Обсудить доработку<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Отзывы: тёмный лист обратно наезжает, слова главного отзыва заливаются при прокрутке -->
+<section class="voices" id="reviews" aria-labelledby="reviews-title">
+  <div class="wrap">
+    <div class="voices-head">
+      <h2 class="h-big" id="reviews-title" data-split-letters>Отзывы</h2>
+      <a class="rating" href="https://profi.ru/profile/NisimuraDN/reviews/" target="_blank" rel="noopener"><b>5,0</b><span class="mono">21 отзыв на Профи.ру</span><svg aria-hidden="true"><use href="#i-out"/></svg></a>
+    </div>
+    <figure class="voice-lead">
+      <blockquote><p data-fill>Сайт выглядит именно так, как я и хотела - прекрасно! В процессе работы все мои пожелания были выполнены, на все вопросы получала быстрые ответы, все отлично функционирует и находится на своих местах. Очень понравился творческий подход, выдержка и позитивное общение, так как я не была самым легким клиентом)</p></blockquote>
+      <figcaption class="mono"><b>Вера Константиновна Могылдя</b><span>Корпоративный сайт · 30 ноября 2026</span></figcaption>
+    </figure>
+    <div class="voice-pair">
+      <figure class="voice" data-in><blockquote><p>Отличный специалист! Помог отредактировать и оформить лендинг настольной игры о вине: быстро разобрался в задаче, предложил варианты визуальных решений, учёл все пожелания. Дизайн получился стильным, понятным и хорошо передаёт атмосферу игры. Очень комфортная коммуникация и качественный результат! Спасибо!</p></blockquote>
+        <figcaption class="mono"><b>Мария</b><span>Landing page · Доработка · Tilda · 19 сентября 2026</span></figcaption></figure>
+      <figure class="voice" data-in><blockquote><p>Все отлично. Сайт сделали очень быстро, Данил всегда был на связи и отвечал на все вопросы. Настроили интернет магазин/все интеграции. Большое спасибо !)</p></blockquote>
+        <figcaption class="mono"><b>Юлия</b><span>Интернет-магазин · Tilda · 30 августа 2026</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 8. Вопросы -->
+<section class="faq" id="faq" aria-labelledby="faq-title">
+  <div class="wrap faq-grid">
+    <div class="faq-aside">
+      <h2 class="h-mid" id="faq-title">Спрашивают <em>до&nbsp;старта</em></h2>
+      <p>Не&nbsp;нашли ответ? Напишите в&nbsp;Telegram, отвечу лично.</p>
+      <a class="btn btn--ghost" href="https://t.me/bestysad" target="_blank" rel="noopener"><img src="assets/brands/telegram.svg" width="20" height="20" alt="">Написать в Telegram</a>
+    </div>
+    <div class="faq-list">
+      <details open><summary><span class="mono">01</span>Сколько стоит сайт и&nbsp;от&nbsp;чего зависит цена?<i aria-hidden="true"></i></summary><div class="faq-a"><p>Лендинг и&nbsp;сайт под ключ стоят от&nbsp;20&nbsp;000&nbsp;₽, интернет-магазин от&nbsp;40&nbsp;000&nbsp;₽, доработка от&nbsp;7&nbsp;000&nbsp;₽. Итог зависит от&nbsp;количества страниц, функций и&nbsp;готовности текстов и&nbsp;фотографий. Точную цену называю до&nbsp;начала работы.</p></div></details>
+      <details><summary><span class="mono">02</span>Как проходит оплата?<i aria-hidden="true"></i></summary><div class="faq-a"><p>Половина перед стартом, половина&nbsp;— когда сайт готов и&nbsp;вы его приняли. На&nbsp;крупных проектах делю оплату на&nbsp;три части: 40&nbsp;/&nbsp;40&nbsp;/&nbsp;20.</p></div></details>
+      <details><summary><span class="mono">03</span>На&nbsp;чём вы делаете сайты?<i aria-hidden="true"></i></summary><div class="faq-a"><p>Подбираю под задачу. Лендинги и&nbsp;сайты компаний&nbsp;— на&nbsp;WordPress или Tilda, магазины&nbsp;— на&nbsp;WooCommerce, корпоративные проекты&nbsp;— на&nbsp;1С-Битрикс. Если нужна скорость и&nbsp;нестандартная анимация, верстаю на&nbsp;чистом коде.</p></div></details>
+      <details><summary><span class="mono">04</span>Смогу&nbsp;ли я сам менять тексты и&nbsp;фотографии?<i aria-hidden="true"></i></summary><div class="faq-a"><p>Да. Настраиваю админку так, чтобы тексты, цены и&nbsp;фото менялись без программиста, и&nbsp;показываю, как это делать.</p></div></details>
+      <details><summary><span class="mono">05</span>Что нужно от&nbsp;меня, чтобы начать?<i aria-hidden="true"></i></summary><div class="faq-a"><p>Рассказ о&nbsp;бизнесе и&nbsp;задаче, пара сайтов, которые вам нравятся, тексты и&nbsp;фотографии&nbsp;— если есть. Если нет, помогу собрать структуру и&nbsp;тексты по&nbsp;вашей информации.</p></div></details>
+      <details><summary><span class="mono">06</span>Вы дорабатываете готовые сайты?<i aria-hidden="true"></i></summary><div class="faq-a"><p>Да: правки текстов и&nbsp;блоков, вёрстка на&nbsp;телефонах, формы заявок, перенос на&nbsp;другой хостинг, ускорение. Работаю с&nbsp;WordPress, Tilda и&nbsp;1С-Битрикс.</p></div></details>
+      <details><summary><span class="mono">07</span>Что будет после запуска?<i aria-hidden="true"></i></summary><div class="faq-a"><p>Передаю все доступы: сайт, домен и&nbsp;хостинг оформлены на&nbsp;вас. Если позже понадобятся правки, напишите&nbsp;— сделаю.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- 9. Заявка: восьмигранник с сакурой и солнцем, персонаж показывает на форму -->
+<section class="contact" id="contact" aria-labelledby="contact-title">
+  <div class="wrap contact-grid">
+    <div class="contact-art" aria-hidden="true">
+      <div class="octa"><img src="assets/sakura-1600.webp" width="1600" height="901" alt="" loading="lazy"></div>
+      <img class="contact-guide" src="assets/guide-640.webp" width="443" height="887" alt="" loading="lazy">
+    </div>
+    <div class="contact-copy">
+      <h2 class="h-mid" id="contact-title" tabindex="-1">Напишите <em>Даниру.</em></h2>
+      <p class="contact-lead">Оставьте имя и&nbsp;контакт&nbsp;— свяжусь, обсудим задачу, назову цену и&nbsp;срок.</p>
+      <form id="brief" novalidate data-telegram="https://t.me/bestysad">
+        <div class="ref" id="brief-ref" hidden><span>Ориентир: <b></b></span><button type="button" aria-label="Убрать ориентир из заявки">Убрать</button></div>
+        <div class="field"><label for="brief-name">Как вас зовут</label>
+          <input class="input" id="brief-name" name="name" type="text" maxlength="60" required autocomplete="name" aria-describedby="brief-name-error" placeholder="Имя">
+          <p class="field-error" id="brief-name-error" aria-live="polite"></p></div>
+        <div class="field-pair" role="group" aria-labelledby="brief-contact-label" aria-describedby="brief-contact-hint brief-contact-error">
+          <p class="field-label" id="brief-contact-label">Как с&nbsp;вами связаться</p>
+          <div class="field"><label class="sr-only" for="brief-phone">Телефон</label>
+            <span class="input-wrap"><span class="input-tag mono" aria-hidden="true">Тел.</span><input class="input" id="brief-phone" name="phone" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" placeholder="+7 (900) 000-00-00"></span></div>
+          <div class="field"><label class="sr-only" for="brief-tg">Telegram</label>
+            <span class="input-wrap"><img class="input-tag" src="assets/brands/telegram.svg" width="20" height="20" alt=""><input class="input" id="brief-tg" name="telegram" type="text" maxlength="40" autocapitalize="none" spellcheck="false" autocomplete="off" placeholder="@username"></span></div>
+          <p class="field-hint" id="brief-contact-hint">Достаточно одного: телефона или Telegram.</p>
+          <p class="field-error" id="brief-contact-error" aria-live="polite"></p>
+        </div>
+        <fieldset class="field"><legend>Что нужно <span>по желанию</span></legend>
+          <div class="kinds">
+            <label><input type="radio" name="kind" value="Лендинг"><span>Лендинг</span></label>
+            <label><input type="radio" name="kind" value="Сайт компании"><span>Сайт компании</span></label>
+            <label><input type="radio" name="kind" value="Магазин"><span>Магазин</span></label>
+            <label><input type="radio" name="kind" value="Сайт-визитка"><span>Визитка</span></label>
+            <label><input type="radio" name="kind" value="Доработка"><span>Доработка</span></label>
+          </div>
+        </fieldset>
+        <div class="field"><label for="brief-task">Коротко о&nbsp;задаче <span>по желанию</span></label>
+          <textarea class="input" id="brief-task" name="task" rows="2" maxlength="1200" placeholder="Например: магазин керамики, есть фотографии"></textarea></div>
+        <button class="btn btn--accent btn--block" type="submit">Отправить заявку<svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      </form>
+      <div class="done" id="brief-done" tabindex="-1" hidden>
+        <h3><span class="hanko" aria-hidden="true">光</span><span id="done-title"></span></h3>
+        <p id="done-text"></p>
+        <pre id="done-message" hidden></pre>
+        <div class="done-row"><a class="btn btn--accent" id="done-tg" target="_blank" rel="noopener" hidden>Открыть Telegram<svg aria-hidden="true"><use href="#i-out"/></svg></a><button class="link" type="button" id="done-copy" hidden>Скопировать текст</button><button class="link" type="button" id="done-new">Написать ещё</button></div>
+        <p class="status" id="done-status" role="status"></p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-top">
+    <p class="foot-say">Сайты под ключ: от&nbsp;разговора до&nbsp;вашего домена.</p>
+    <ul class="foot-links">
+      <li><a href="https://t.me/bestysad" target="_blank" rel="noopener"><img src="assets/brands/telegram.svg" width="24" height="24" alt="" loading="lazy">Telegram<span class="mono">@bestysad</span></a></li>
+      <li><a href="https://profi.ru/profile/NisimuraDN/" target="_blank" rel="noopener"><img src="assets/brands/profi.png" width="24" height="24" alt="" loading="lazy">Профи.ру<span class="mono">5,0 · 21 отзыв</span></a></li>
+      <li><a href="https://www.avito.ru/8216974468" target="_blank" rel="noopener"><img src="assets/brands/avito.png" width="24" height="24" alt="" loading="lazy">Авито<span class="mono">профиль</span></a></li>
+    </ul>
+  </div>
+  <div class="foot-mark" aria-hidden="true"><span data-fit>Daniru Hikari</span></div>
+  <div class="wrap foot-bottom mono"><span>© 2026 Daniru Hikari</span><span>Шрифты Manrope и Literata · OFL</span><a href="#top">Наверх ↑</a></div>
+</footer>
+
+<div class="cursor" aria-hidden="true"><span></span></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M8 16 16 8M9 8h7v7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<script src="tune.js" defer></script>
+</body>
+</html>
