@@ -760,7 +760,7 @@ html.modal-open{overflow:hidden}
   .menu-peek img.on{clip-path:inset(0);scale:1}
 }
 
-/* ── шапка, вариант B (?bar=b): на компьютере логотип, «Обсудить проект» и кнопка «Меню» ── */
+/* ── шапка: на компьютере логотип, «Обсудить проект» и кнопка «Меню» ── */
 @media (min-width:1024px){
   .bar-b .bar-nav .pill:not(.pill--accent){display:none}
   .bar-b .bar-menu{display:block;width:118px;margin-left:8px;color:var(--fg)}
